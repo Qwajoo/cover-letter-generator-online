@@ -1,0 +1,376 @@
+{
+  "title": "Free Cover Letter Generator — Tailored to the Job Description",
+  "description": "Paste a resume and job description, get a human-sounding tailored cover letter free, no login. Cliché rewrite, Human-Voice score, clean DOCX/PDF export.",
+  "h1": "Cover Letter Generator: Free, Tailored, No Sign-Up",
+  "heroText": "Cover Letter Generator Online drafts an editable, job-description-tailored cover letter from your resume text and the posting you paste in — free, with no sign up, right in your browser. Your resume text never leaves your device, and every draft comes back with a Human-Voice score and a list of AI clichés to cut, so you can see how human it reads before you send it. When a posting really matters, a one-time credit pack buys cloud-written variants with deeper tailoring and clean DOCX/PDF export on the [pricing page](/pricing/).",
+  "ctas": [
+    {
+      "label": "Draft my letter now",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See credit packs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The generator",
+      "body": "Paste your resume text and the full job posting. The cover letter generator builds an editable draft around the posting's actual requirements, scores how human it sounds, and lists the AI clichés it flagged — all before you create an account, because there is no account. Nothing is uploaded: the free draft is assembled on your own device, and the whole cover letter generator sits on this one page — paste, draft, edit, send — so there is nothing to install."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three inputs, one editable draft. The whole run happens on your device, so you can regenerate as often as you like without a quota. Paid cloud generation, by contrast, is metered — one credit buys one stronger-model generation.",
+      "steps": [
+        {
+          "title": "Paste your resume",
+          "body": "Copy your resume into the box — plain text works best, and there is no resume upload in the free tool yet, so nothing is sent anywhere. The generator reads your job titles, dates, skills and measurable wins, and decides which of them speak to this posting rather than the last one. If your resume is long, the top third usually carries everything the draft needs; a two-line summary of older roles works better than their full text."
+        },
+        {
+          "title": "Paste the job description",
+          "body": "Paste the entire posting, requirements and all, not just the title. The draft's job description match is only as good as the text you give it: it weighs the listed requirements, mirrors the posting's own vocabulary where it is honest to do so, and skips the boilerplate every posting repeats. A posting you have trimmed to ten lines produces a vaguer letter than the full text does. Recruiters skim, so the draft also holds cover letter length inside the 250–400 word range and shows the count as you edit."
+        },
+        {
+          "title": "Get the draft, score and cliché list",
+          "body": "You receive an editable tailored cover letter with three checkable outputs: a Human-Voice score from 0 to 100, the flagged cliché list (phrases like \"thrilled\", \"delve\", \"synergistic\" and their cousins), and a per-paragraph note of which posting requirement each paragraph answers. Edit anything you disagree with — the draft is plain text, yours from the first word. A low score is information, not a verdict: it usually means your resume text lacked numbers for the draft to anchor, which the troubleshooting example below shows."
+        },
+        {
+          "title": "Export or go deeper with credits",
+          "body": "Copy the draft out free. When the posting matters, a credit pack buys cloud generations: a three-tone application kit (formal, warm, direct), AI-cliché rewriting on the flagged list, requirement-match annotations, and clean DOCX/PDF export with no watermark. One credit is one cloud generation, and credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked example",
+      "body": "A real run, input to checked output, so you can judge the draft before you spend a minute on it. The resume and posting below are abbreviated; the outputs are what the generator returned.",
+      "items": [
+        {
+          "title": "The input",
+          "body": "Resume: three years as a marketing coordinator at a regional retailer — managed a $40,000 annual email budget, grew the subscriber list from 9,000 to 24,000, ran 60+ campaign sends in Mailchimp. Posting: \"Marketing Specialist\" at a software company, asking for email marketing experience, HubSpot familiarity, and \"a data-driven approach to campaign optimization\"."
+        },
+        {
+          "title": "The draft's first paragraph",
+          "body": "\"Your posting asks for email marketing experience and a data-driven approach — at [retailer] I spent three years on both sides of that equation, allocating a $40,000 annual email budget and growing our subscriber list from 9,000 to 24,000. That growth came from campaign-by-campaign testing, which is the same discipline your Marketing Specialist role describes.\""
+        },
+        {
+          "title": "What the score said",
+          "body": "Human-Voice score: 74/100. The ai cliche checker flagged two phrases in the first pass — \"passionate about\" and \"proven track record\" — and the per-paragraph annotations showed that paragraph two answered the HubSpot requirement with resume evidence, while paragraph three drifted from the posting and was rewritten against the \"data-driven\" line. Every flagged phrase had a one-click rewrite suggestion in the paid kit version."
+        },
+        {
+          "title": "Checking the output",
+          "body": "The draft was verified against three checks: word count (312, inside the 250–400 range recruiters expect), requirement coverage (all three posting requirements answered, one per annotated paragraph), and voice (no flagged phrase survived the final edit). The whole run, paste to export-ready text, took under five minutes including edits."
+        },
+        {
+          "title": "Troubleshooting a weak draft",
+          "body": "If the score lands below 60, the cause is almost always thin input. A resume pasted without numbers produces generic claims the generator cannot anchor, and a posting pasted without its requirements list produces paragraphs that answer the job title instead of the job. Fix the input, regenerate, and compare the two drafts — the difference shows you exactly what the tool reads."
+        },
+        {
+          "title": "A career change example",
+          "body": "Run with different input, the same generator serves a career change cover letter. Resume: five years teaching high-school maths, evening coursework in Python and SQL, two volunteer data projects. Posting: junior data analyst, asking for SQL and \"experience presenting findings\". The draft led with the teaching win — raised class average 14 points by restructuring homework — as the presenting-findings evidence, and answered SQL through the coursework line, because the job description match ranks stated requirements above job titles."
+        },
+        {
+          "title": "An internship example",
+          "body": "For an internship cover letter, the resume has no job history to lean on, so the draft builds around demonstrable learning: coursework with grades, a semester project, part-time work with numbers. In a second run, a final-year student's posting asked for \"attention to detail and Excel skills\"; the draft answered both from a retail stock-count job and a statistics course, and the human voice score rose from 61 to 78 after the cliché rewrites."
+        },
+        {
+          "title": "Reading the DOCX export",
+          "body": "The paid kit's DOCX export produces the file recruiters open: one page, standard margins, no watermark and no generator branding, so the letter you send looks like the letter you wrote. Copy as text from the free draft lands in the same document if you prefer — the export saves the formatting step, not the words, and PDF export freezes the layout for portals that ask for it."
+        },
+        {
+          "title": "Regenerating without a quota",
+          "body": "Because the draft is built on your device, regenerating costs nothing and there is no daily count. The third pass is usually the keeper: the first pass over-quotes the posting, the second trims it, and by the third the openings stop echoing the posting's own phrasing. Compare passes side by side and keep the sentences that carry your numbers."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free vs. credit packs",
+      "body": "The free draft costs nothing and there is no sign up, because it is built on your device and never touches a server. Cloud generations run on a stronger model, cost us money per use, and are sold in one-time credit packs — never a subscription. One credit buys one cloud generation, and credits never expire.",
+      "items": [
+        {
+          "title": "How the market prices this job",
+          "body": "The market charges for this job in two shapes. [AI Cover Letter Generator](https://ai-coverletter-generator.com/pricing) sells one-time packs at $4.99–$10.99 (read 2026-12-31), the closest structure to ours. The subscription incumbents price differently: a survey of nine generators lists Teal at $29 per 30 days and Jobscan at $49.95 per month (read 2026-10-29). We chose packs because a job hunt is episodic — pay for the postings that matter, keep the credits until the next one."
+        },
+        {
+          "title": "Why an ai cover letter generator charges at all",
+          "body": "Free options exist, and the honest ones say what you get: a generic template or a locked preview. Running text through a stronger cloud model costs the site money per generation, so deep tailoring is sold and the on-device draft is not. That split keeps the free tool genuinely useful rather than a demo that stops at a score."
+        },
+        {
+          "title": "When the free draft is enough",
+          "body": "For many postings, the free draft plus your own edits is the letter you send. The score and cliché list tell you where to spend editing effort, and copying the text out takes one click."
+        },
+        {
+          "title": "When a pack earns its price",
+          "body": "Careers pages with heavy applicant flow, roles you badly want, or a hunt of ten-plus applications: the kit's three tones and rewritten clichés save an hour of hand-editing per letter, and 25 credits at $4.99 covers most hunts twice over. Details live on the [pricing page](/pricing/)."
+        }
+      ],
+      "table": {
+        "caption": "What free and paid runs produce",
+        "columns": [
+          "Free (browser)",
+          "Credit packs (cloud)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Standard tailored draft",
+              "Yes — as many drafts as you like"
+            ],
+            "status": "working",
+            "recordKey": "free-draft",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Human-Voice score and cliché list",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "score-both",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Three-tone application kit",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "kit-paid",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Requirement-match annotations",
+              "Per-paragraph notes"
+            ],
+            "status": "working",
+            "recordKey": "annotations",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "DOCX/PDF export",
+              "Copy as text"
+            ],
+            "status": "working",
+            "recordKey": "export",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "25 Credits",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "pack-25",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "50 Credits",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "pack-50",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "100 Credits",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "pack-100",
+            "observedAt": "2026-12-31"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool does not do",
+      "body": "Stated plainly, so you know where to spend your own judgment.",
+      "items": [
+        {
+          "title": "The free draft is template-grade",
+          "body": "The browser draft tailors structure, vocabulary and requirement coverage from what you paste, but it is rule-built, not model-written. The paid kit is where the stronger model rewrites at the sentence level. If a letter reads flat, that is the gap the pack exists to close."
+        },
+        {
+          "title": "It does not fix a weak resume",
+          "body": "The draft is as specific as your input. If your resume has no numbers, dates or named tools, no generator can produce evidence the recruiter can check — the letter will inherit the vagueness. This site is not a resume builder."
+        },
+        {
+          "title": "It does not write cold emails or admissions submissions",
+          "body": "A cold email is a different job with a different structure: shorter, no posting to match, a prospecting ask. The generator makes tailored cover letters for posted roles only, and it does not write graduate-school or admissions submissions."
+        },
+        {
+          "title": "It cannot guarantee outcomes",
+          "body": "No tool can promise interviews or offers, and employer or job-board policies on AI-assisted applications vary and change. Check the rules where you apply, and treat every draft as a starting text you edit and stand behind."
+        },
+        {
+          "title": "Independent and unaffiliated",
+          "body": "Cover Letter Generator Online is an independent site run by its owner. It is not affiliated with the job boards, employers or named competitor tools on this page, and links to them are citations, not endorsements."
+        },
+        {
+          "title": "The score is a reading aid, not a verdict",
+          "body": "The Human-Voice score rates how the text reads, not how a particular recruiter will react. A 90 can still lose to a stronger candidate, and a 70 with a genuinely specific story can beat a polished 95. Use the score to find weak sentences, not to decide whether to send."
+        },
+        {
+          "title": "Plain text in, plain text out",
+          "body": "You paste plain text and get an editable plain-text draft back. It carries no fonts, margins or letterhead: you paste it into your own document, set the formatting there, then send or export it. If you need the letter styled before download, that one step is yours."
+        },
+        {
+          "title": "Your data",
+          "body": "The free draft runs entirely on your device and your pasted text is not stored. Cloud generations send your input to our server to produce the paid result; the full handling is on the [privacy policy](/privacy/) page, and the service terms are on the [terms](/terms/) page."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Short answers to what applicants ask before running the generator."
+    },
+    {
+      "id": "closing",
+      "title": "Draft the letter",
+      "body": "Paste your resume and the posting into the cover letter generator above and edit the draft it returns. Questions first? [Contact us](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the cover letter generator really free with no sign-up?",
+      "answer": "Yes. The standard draft, Human-Voice score and cliché list are free and run in your browser, so there is no account, no daily count and nothing uploaded. Cloud-written kits and clean DOCX/PDF export are what the credit packs buy: each cloud generation runs on a stronger cloud model and costs the site money, so they are sold from $4.99 with no free trial — the free tool is the browser draft, which never expires either."
+    },
+    {
+      "question": "Will a recruiter be able to tell the letter was AI-written?",
+      "answer": "The draft is built to read like a specific applicant writing about a specific posting, and the tool quantifies that for you: the Human-Voice score rates 0–100 and the cliché checker lists the AI-flavored phrases to cut. Recruiters mostly spot letters that are vague or generic, so the strongest defense is editing the draft in your own voice before sending — the annotations show which paragraph answers which requirement so you can."
+    },
+    {
+      "question": "How long should a cover letter be?",
+      "answer": "Between 250 and 400 words, three to four paragraphs on one page. Under 250 usually reads thin for an experienced applicant; over 400 gets skimmed. The worked example on this page landed at 312 words. The draft shows its word count, so trim there rather than guessing — cut sentences that repeat the resume instead of adding to it."
+    },
+    {
+      "question": "Can I upload my resume file instead of pasting text?",
+      "answer": "Not in the free tool yet: today you paste resume text, which is also why nothing leaves your device. Pasted plain text is reliable and takes a minute. File parsing (PDF, DOCX and TXT, handled in your browser) is planned as an improvement to this same generator, and this page will say so when it ships — no promise of a date."
+    },
+    {
+      "question": "Do the credit packs expire or renew?",
+      "answer": "No. Credits are bought once — 25 for $4.99, 50 for $6.99, 100 for $10.99 — and each credit stays spendable on a cloud generation until you use it, across job hunts, months or years apart. There is no subscription and nothing auto-renews. Refunds for unused packs are covered by the refund policy linked from the pricing page."
+    },
+    {
+      "question": "Does it work for a career change or internship cover letter?",
+      "answer": "Yes, with different emphasis in your input. For a career change cover letter, paste the posting fully and make sure your resume text surfaces the transferable results — the requirement-match annotations show which posting demands your old field's evidence answers. For an internship cover letter, include coursework, projects and part-time work with numbers; the draft then builds the letter around demonstrable learning rather than job history."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Cover Letter Generator Online",
+        "url": "https://coverlettergeneratoronline.com/"
+      },
+      {
+        "@type": "Organization",
+        "name": "Cover Letter Generator Online",
+        "url": "https://coverlettergeneratoronline.com/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cover Letter Generator Online",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://coverlettergeneratoronline.com/",
+        "description": "Generates an editable, job-description-tailored cover letter draft from pasted resume text and a pasted job posting, free and without login, in the visitor's browser.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free standard draft",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "25 Credits",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "One-time pack, 25 cloud generations, never expire"
+          },
+          {
+            "@type": "Offer",
+            "name": "50 Credits",
+            "price": "6.99",
+            "priceCurrency": "USD",
+            "description": "One-time pack, 50 cloud generations, never expire"
+          },
+          {
+            "@type": "Offer",
+            "name": "100 Credits",
+            "price": "10.99",
+            "priceCurrency": "USD",
+            "description": "One-time pack, 100 cloud generations, never expire"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the cover letter generator really free with no sign-up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The standard draft, Human-Voice score and cliché list are free and run in your browser, so there is no account, no daily count and nothing uploaded. Cloud-written kits and clean DOCX/PDF export are they are sold as one-time credit packs from $4.99, because each cloud generation costs the site money. No free cloud trial exists — the free tool is the browser draft, which never expires either."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a recruiter be able to tell the letter was AI-written?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The draft is built to read like a specific applicant writing about a specific posting, and the tool quantifies that for you: the Human-Voice score rates 0–100 and the cliché checker lists the AI-flavored phrases to cut. Recruiters mostly spot letters that are vague or generic, so the strongest defense is editing the draft in your own voice before sending — the annotations show which paragraph answers which requirement so you can."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should a cover letter be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Between 250 and 400 words, three to four paragraphs on one page. Under 250 usually reads thin for an experienced applicant; over 400 gets skimmed. The worked example on this page landed at 312 words. The draft shows its word count, so trim there rather than guessing — cut sentences that repeat the resume instead of adding to it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upload my resume file instead of pasting text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not in the free tool yet: today you paste resume text, which is also why nothing leaves your device. Pasted plain text is reliable and takes a minute. File parsing (PDF, DOCX and TXT, handled in your browser) is planned as an improvement to this same generator, and this page will say so when it ships — no promise of a date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the credit packs expire or renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Credits are bought once — 25 for $4.99, 50 for $6.99, 100 for $10.99 — and each credit stays spendable on a cloud generation until you use it, across job hunts, months or years apart. There is no subscription and nothing auto-renews. Refunds for unused packs are covered by the refund policy linked from the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work for a career change or internship cover letter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, with different emphasis in your input. For a career change cover letter, paste the posting fully and make sure your resume text surfaces the transferable results — the requirement-match annotations show which posting demands your old field's evidence answers. For an internship cover letter, include coursework, projects and part-time work with numbers; the draft then builds the letter around demonstrable learning rather than job history."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Privacy Policy — Cover Letter Generator Online",
+  "description": "How Cover Letter Generator Online handles resume text, job postings, account email and payments: what is processed where, what is kept and what is not.",
+  "h1": "Privacy policy",
+  "heroText": "This site asks for the least it can. The free draft never leaves your browser; paid steps send your input to the server that writes the letter, and the text is processed for that request only.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "data-we-process",
+      "title": "What we process",
+      "body": "Three kinds of data reach this site or its providers.",
+      "items": [
+        {
+          "title": "Your input",
+          "body": "The resume text and job posting you paste, and the settings you choose. Processed in your browser for the free draft; sent to our server for each paid generation or export."
+        },
+        {
+          "title": "Account email",
+          "body": "Given at sign-in, which comes with a purchase. Used for sign-in, receipts and notices about your purchase."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card details go to the hosted payment provider at checkout. They are never held by this site."
+        }
+      ]
+    },
+    {
+      "id": "processors",
+      "title": "Who processes it",
+      "body": "The free draft runs entirely in your browser. Each paid generation sends your input to the site's server, which calls a cloud language model at generativelanguage.googleapis.com to write the letter; the hosted payment provider processes checkout."
+    },
+    {
+      "id": "retention",
+      "title": "How long we keep it",
+      "body": "Your input is processed for the request and not kept after it unless you choose to save it. The account email is kept while the account is open and deleted on request. This site holds no card details at all."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights",
+      "body": "You can ask what data is tied to your account, correct it, or have it deleted. Write through the [contact form](/contact/) with the email used at sign-in; deletion requests are handled as described above. Cookies are covered on the [cookies page](/cookies/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cover Letter Generator Online",
+      "url": "https://coverlettergeneratoronline.com/"
+    },
+    "url": "https://coverlettergeneratoronline.com/privacy/"
+  }
+}

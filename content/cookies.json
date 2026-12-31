@@ -1,0 +1,40 @@
+{
+  "title": "Cookies — Cover Letter Generator Online",
+  "description": "The cookies Cover Letter Generator Online uses: only what sign-in and checkout need. No advertising or tracking cookies, and how to clear them.",
+  "h1": "Cookie policy",
+  "heroText": "This site sets only the cookies sign-in and checkout need to work. There are no advertising or tracking cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookie-categories",
+      "title": "What we set",
+      "body": "Two categories, both necessary.",
+      "items": [
+        {
+          "title": "Sign-in cookies",
+          "body": "Keep you signed in after you buy credits, so the purchase is linked to your session."
+        },
+        {
+          "title": "Checkout cookies",
+          "body": "Set by the hosted payment provider during checkout to complete the payment securely."
+        }
+      ]
+    },
+    {
+      "id": "consent-withdrawal",
+      "title": "Consent and withdrawal",
+      "body": "No consent banner is shown because nothing beyond these necessary cookies is set. To withdraw, clear this site's cookies in your browser settings; sign-in and checkout will simply ask again next time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cover Letter Generator Online",
+      "url": "https://coverlettergeneratoronline.com/"
+    },
+    "url": "https://coverlettergeneratoronline.com/cookies/"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Refund Policy — Cover Letter Generator Online",
+  "description": "Refund policy for Cover Letter Generator Online credit packs: when a refund is possible, how to request one and how long it takes to arrive.",
+  "h1": "Refund policy",
+  "heroText": "Credit packs are one-time purchases, and a refund is possible while the credits are still unused.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "eligibility",
+      "title": "When a refund is possible",
+      "body": "You can request a refund within 14 days of buying a credit pack, as long as none of the pack's credits have been used. Once credits have been spent, the purchase is final. Packs do not renew, so there is no recurring charge to cancel."
+    },
+    {
+      "id": "process",
+      "title": "How to request one",
+      "body": "Write through the [contact form](/contact/) with the email used at checkout, roughly when you paid and which pack you bought. We review the request and reply within five business days."
+    },
+    {
+      "id": "timing",
+      "title": "When the money arrives",
+      "body": "Approved refunds go back to the original payment method through the payment provider. Card refunds typically appear within 5 to 10 business days after approval, depending on your bank. The hosted checkout states any tax handling on the receipt."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cover Letter Generator Online",
+      "url": "https://coverlettergeneratoronline.com/"
+    },
+    "url": "https://coverlettergeneratoronline.com/refund/"
+  }
+}

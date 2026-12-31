@@ -1,0 +1,256 @@
+{
+  "title": "Cover Letter Generator Pricing — One-Time Credit Packs",
+  "description": "Cover letter generator pricing in one-time credit packs: buy credits once, use them whenever. Free browser drafts, no subscription, credits never expire.",
+  "h1": "Pricing — one-time credit packs",
+  "heroText": "You pay once and the credits stay yours until you use them. There is no subscription, no monthly renewal and nothing to cancel: each pack is a single purchase of credits for the model-written kits, cliche rewriting and clean exports that the browser draft cannot do.",
+  "ctas": [
+    {
+      "label": "Buy 50 credits",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pack-50",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start a free draft",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The packs",
+      "body": "Three packs, one free path. Every paid pack unlocks the same capabilities; the packs differ only in size.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "A real tailored draft from your resume and the job posting, in minutes, no account. Read and edit the full draft in your browser, get the Human-Voice score and the AI-cliche list, and copy to clipboard. Up to 3 drafts a day."
+        },
+        {
+          "title": "25 Credits",
+          "body": "$4.99 once. Credits never expire — 1 credit writes a cloud-tailored letter or 3-variant kit, rewrites all flagged cliches, or exports a clean DOCX/PDF. 20¢ a letter. Suits one focused application week."
+        },
+        {
+          "title": "50 Credits",
+          "body": "$6.99 once. Never expire, 14¢ a letter — twice the credits of the small pack for $2 more. Best value. Suits an active seeker applying to several roles this month."
+        },
+        {
+          "title": "100 Credits",
+          "body": "$10.99 once. Never expire, 11¢ a letter — the lowest per-letter price. Suits a full job search or a career changer applying wide."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the packs",
+      "body": "One line per row; the cards above carry the detail.",
+      "table": {
+        "caption": "Pack comparison",
+        "columns": [
+          "Free",
+          "25 Credits",
+          "50 Credits",
+          "100 Credits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$4.99 once",
+              "$6.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-prices",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Credits",
+              "3 device drafts a day",
+              "25, never expire",
+              "50, never expire"
+            ],
+            "status": "working",
+            "recordKey": "pricing-credits",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Price per letter",
+              "—",
+              "20¢",
+              "14¢"
+            ],
+            "status": "working",
+            "recordKey": "pricing-per-letter",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Multi-variant kit on a stronger model",
+              "—",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "pricing-kit",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "AI-cliche rewriting",
+              "Cliche list only",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "pricing-cliche",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Clean DOCX/PDF download",
+              "—",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "pricing-export",
+            "observedAt": "2026-12-31"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Trying the tool",
+              "One focused week",
+              "Several roles this month"
+            ],
+            "status": "working",
+            "recordKey": "pricing-buyer",
+            "observedAt": "2026-12-31"
+          }
+        ],
+        "lastCheckedAt": "2026-12-31"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do refunds work?",
+      "answer": "If a pack is not what you expected, request a refund through the form on [our contact page](/contact/) within 14 days of purchase. Refunds are considered while the credits in the pack are still unused. The full policy, including timing, is on the [refund policy page](/refund/)."
+    },
+    {
+      "question": "Do I need an account to buy credits?",
+      "answer": "Sign-in happens as part of checkout, not before it. You can draft free in the browser without an account, and the email you give at checkout is used for the receipt and for linking the credits to your purchase."
+    },
+    {
+      "question": "What does one credit do?",
+      "answer": "One credit covers one paid step: a cloud-written tailored letter or a 3-variant kit for one posting, a rewrite pass over every flagged cliche in your draft, or one clean DOCX/PDF export. Each step is charged one credit, shown before it runs."
+    },
+    {
+      "question": "What happens when my credits run out?",
+      "answer": "The tool tells you before a paid step that your credits are spent and offers the next pack. Nothing is lost mid-letter: the browser draft and its cliche list keep working on your device, and you buy more credits only when you want the paid steps again."
+    },
+    {
+      "question": "Do the packs renew?",
+      "answer": "No. A pack is a single purchase and carries no renewal, no stored payment method after checkout and nothing to cancel. When the credits are gone, they are gone until you choose to buy again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://coverlettergeneratoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://coverlettergeneratoronline.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cover Letter Generator Online",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://coverlettergeneratoronline.com/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "25 Credits",
+            "price": "4.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "50 Credits",
+            "price": "6.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "100 Credits",
+            "price": "10.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Request a refund through the contact form within 14 days of purchase while the pack's credits are still unused."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to buy credits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sign-in happens as part of checkout, not before it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does one credit do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One cloud-written tailored letter or 3-variant kit, one cliche rewrite pass, or one clean DOCX/PDF export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my credits run out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool tells you before a paid step and offers the next pack; the browser draft keeps working on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the packs renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A pack is a single purchase with no renewal and nothing to cancel."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

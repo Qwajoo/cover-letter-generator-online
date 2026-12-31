@@ -1,0 +1,49 @@
+{
+  "title": "Contact Cover Letter Generator Online",
+  "description": "Contact Cover Letter Generator Online by form: report a draft that looks wrong, ask a billing question, request data deletion or suggest a feature.",
+  "h1": "Contact us",
+  "heroText": "Write to us through the form below. It reaches the site's owner directly, and every message is read.",
+  "ctas": [
+    {
+      "label": "Write a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the line that fits and include what it asks for; that is what makes a message answerable.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the resume text and job posting you used, the part of the draft that is off, and what you expected instead. That is what we need to reproduce the letter."
+        },
+        {
+          "title": "Billing and credits",
+          "body": "Include the email used at checkout and roughly when you paid, and whether you are asking about a charge, missing credits or a refund."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Say what you want removed and the email the purchase was made with, if there was one. Requests are handled as the [privacy policy](/privacy/) describes."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Tell us the job you were doing and what the tool left out. Requests from people applying to real postings are what shape the roadmap."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot write a letter for you by email, review your resume, or intervene with an employer. We are also independent of the hiring platforms named on this site, so account or application problems there belong to them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://coverlettergeneratoronline.com/contact/"
+  }
+}
