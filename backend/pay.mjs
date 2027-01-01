@@ -11,10 +11,10 @@ import { baseHeaders, humanPage, randomId, secureJson } from "./util.mjs";
 
 // The selling contract (pricing.md, contract_version monetization/1.3):
 // one-time credit packs, prices in decimal dollars, credits never expire, one
-// credit = one cloud generation. Two packs: 25 / 100 credits.
+// credit = one cloud generation. Approved tiers: 25 credits $4.99 and 100 credits $9.99.
 export const PACKS = [
-  { id: "pack-25", name: "25 Credits", price: 4.99, credits: 25, productVar: "WAFFO_PRODUCT_PACK_25" },
-  { id: "pack-100", name: "100 Credits", price: 9.99, credits: 100, productVar: "WAFFO_PRODUCT_PACK_100" },
+  { id: "pack-25", name: "25 Credits", price: 4.99, credits: 25, maxInputCharacters: 40000, productVar: "WAFFO_PRODUCT_PACK_25" },
+  { id: "pack-100", name: "100 Credits", price: 9.99, credits: 100, maxInputCharacters: 40000, productVar: "WAFFO_PRODUCT_PACK_100" },
 ];
 
 function paymentMode(env) {
@@ -54,82 +54,51 @@ function priceAmounts(row) {
   return [];
 }
 const packCache = new Map();
+function packRowMatches(row, pack, env) {
+  if (!row || !row.id || String(row.status || "active").toLowerCase() !== "active") return false;
+  const usd = priceAmounts(row).find((p) => p.currency.toUpperCase() === "USD");
+  if (!usd || Number(usd.amount).toFixed(2) !== pack.price.toFixed(2)) return false;
+  const meta = parseMeta(row.metadata);
+  const projectId = env.SHIPSITE_PROJECT_ID ? String(env.SHIPSITE_PROJECT_ID) : "";
+  if (projectId && String(meta.shipsite_project_id || "") !== projectId) return false;
+  const tier = meta.shipsite_tier_id || meta.tier || meta.pack_id;
+  if (tier) return String(tier) === pack.id;
+  return String(row.name || "").trim().toLowerCase() === pack.name.toLowerCase();
+}
 function findPackMatch(rows, pack, env) {
-  const target = pack.price.toFixed(2);
-  const candidates = rows.filter((row) => {
-    if (!row || !row.id || String(row.status || 'active').toLowerCase() !== 'active') return false;
-    const usd = priceAmounts(row).find((p) => p.currency.toUpperCase() === 'USD');
-    if (!usd || Number(usd.amount).toFixed(2) !== target) return false;
-    const meta = parseMeta(row.metadata);
-    const tagged = meta.pack_id || meta.tier || meta.shipsite_tier_id;
-    const projectTag = meta.shipsite_project_id ? String(meta.shipsite_project_id) : '';
-    if (projectTag && env.SHIPSITE_PROJECT_ID && projectTag !== String(env.SHIPSITE_PROJECT_ID)) return false;
-    if (tagged) return String(tagged) === pack.id;
-    return String(row.name || '').trim().toLowerCase() === pack.name.toLowerCase();
-  });
-  return candidates.length ? String(candidates[0].id) : null;
+  const candidates = rows.filter((row) => packRowMatches(row, pack, env));
+  return candidates.length === 1 ? String(candidates[0].id) : null;
 }
 async function listStoreProducts(client, storeId) {
-  const { data } = await client.graphql.query({
+  const { data, errors } = await client.graphql.query({
     query: 'query($storeId: String!){ onetimeProducts(storeId: $storeId, limit: 100){ id name status metadata prices { currency priceInfo { amount } } } }',
     variables: { storeId },
   });
-  if (!data || !Array.isArray(data.onetimeProducts)) throw new Error('store_query_failed');
+  if (errors || !data || !Array.isArray(data.onetimeProducts)) throw new Error("store_read_failed");
   return data.onetimeProducts;
 }
+// Pure verified lookup against this project's own store: never creates products,
+// never trusts an env override that fails project/tier/price verification, and
+// lets store-read errors throw so callers distinguish them from missing products.
 export async function resolvePackProducts(env, client) {
-  const storeId = String(env.WAFFO_STORE_ID || '');
+  const storeId = String(env.WAFFO_STORE_ID || "");
+  if (!client || !storeId || !env.SHIPSITE_PROJECT_ID) return {};
+  const cacheKey = [storeId, paymentMode(env), env.SHIPSITE_PROJECT_ID, ...PACKS.map((p) => String(env[p.productVar] || ""))].join("|");
+  const cached = packCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < 60000) return { ...cached.ids };
+  const rows = await listStoreProducts(client, storeId);
   const out = {};
-  if (!client || !storeId) return out;
-  const test = paymentMode(env) === 'test';
-  const cached = packCache.get(storeId);
-  if (cached && Date.now() - cached.at < 60000) {
-    const copy = { ...cached.ids };
-    for (const pack of PACKS) if (env[pack.productVar] && test) copy[pack.id] = env[pack.productVar];
-    return copy;
-  }
-  let rows = await listStoreProducts(client, storeId);
   for (const pack of PACKS) {
-    let id = env[pack.productVar] ? String(env[pack.productVar]) : null;
-    if (id) {
-      const listed = rows.find((r) => r && String(r.id) === id);
-      if (listed && String(listed.status || 'active').toLowerCase() === 'active') {
-        out[pack.id] = id;
-        continue;
-      }
-      id = null;
+    const pinnedId = env[pack.productVar] ? String(env[pack.productVar]) : "";
+    const pinned = pinnedId ? rows.find((row) => row && String(row.id) === pinnedId) : null;
+    if (pinned && packRowMatches(pinned, pack, env)) {
+      out[pack.id] = String(pinned.id);
+      continue;
     }
-    id = findPackMatch(rows, pack, env);
-    if (!id && test) {
-      try {
-        const created = await client.onetimeProducts.create({
-          storeId,
-          name: pack.name,
-          prices: { USD: { amount: pack.price.toFixed(2), taxCategory: 'digital_goods' } },
-          metadata: {
-            pack_id: pack.id,
-            tier: pack.id,
-            credits: String(pack.credits),
-            shipsite_project_id: String(env.SHIPSITE_PROJECT_ID || ''),
-            shipsite_tier_id: pack.id,
-          },
-        });
-        const pid = created?.product?.id || created?.id;
-        if (pid) {
-          // Confirm the product is visible in a follow-up store query before using it.
-          rows = await listStoreProducts(client, storeId);
-          const confirmed = rows.find((r) => r && String(r.id) === String(pid));
-          id = confirmed ? String(pid) : findPackMatch(rows, pack, env);
-        }
-      } catch (error) {
-        console.error('waffo_product_create_failed', pack.id, String((error && error.message) || error).slice(0, 160));
-        rows = await listStoreProducts(client, storeId).catch(() => rows);
-        id = findPackMatch(rows, pack, env);
-      }
-    }
-    if (id) out[pack.id] = id;
+    const matched = findPackMatch(rows, pack, env);
+    if (matched) out[pack.id] = matched;
   }
-  packCache.set(storeId, { at: Date.now(), ids: out });
+  packCache.set(cacheKey, { at: Date.now(), ids: { ...out } });
   return out;
 }
 async function fetchProviderOrder(client, storeId, order) {
@@ -190,14 +159,22 @@ function orderProductId(order) {
 export async function handlePayPlan(request, env) {
   const account = await accountFor(request, env).catch(() => null);
   const body = {
-    free: { drafts_per_day: null, runs_on: "visitor browser", exports: "text copy only" },
+    free: { drafts_per_day: 3, runs_on: "visitor browser", exports: "text copy only", max_input_characters: 30000 },
+    plans: {
+      free: { limits: { free_drafts_per_day: 3, max_input_characters: 30000 } },
+      ...Object.fromEntries(PACKS.map((pack) => [pack.id, {
+        price_usd: pack.price,
+        credits_added: pack.credits,
+        limits: { credits_added: pack.credits, usage_per_month: pack.credits, max_input_characters: pack.maxInputCharacters },
+      }])),
+    },
     packs: PACKS.map((pack) => ({
       id: pack.id,
       name: pack.name,
       price_usd: pack.price,
       credits: pack.credits,
       per_letter_usd: Math.round((pack.price / pack.credits) * 100) / 100,
-      product_id: env[pack.productVar] || null,
+      max_input_characters: pack.maxInputCharacters,
     })),
     credits: { expire: false, one_credit: "one cloud generation: the full kit, a cliche rewrite or an export batch" },
   };
@@ -218,14 +195,16 @@ export async function handlePayStatus(request, env) {
   const mode = paymentMode(env);
   const client = waffoClient(env);
   const authorized = await tester(request, env);
-  const resolved = authorized ? await resolvePackProducts(env, client).catch(() => ({})) : {};
+  let storeRead = "ok";
+  const resolved = client ? await resolvePackProducts(env, client).catch(() => { storeRead = "error"; return {}; }) : {};
   const allReady = PACKS.every((pack) => Boolean(resolved[pack.id]));
   return secureJson(env, {
     authorized,
     provider: "waffo",
     keysBound: Boolean(client),
     mode: client ? mode : "setup",
-    ready: Boolean(authorized && client && env.SHIPSITE_PROJECT_ID && env.WAFFO_STORE_ID && allReady),
+    ready: Boolean(client && env.SHIPSITE_PROJECT_ID && env.WAFFO_STORE_ID && storeRead === "ok" && allReady),
+    storeRead,
     project: String(env.SHIPSITE_PROJECT_ID || "") || null,
     products: Object.fromEntries(PACKS.map((pack) => [pack.id, resolved[pack.id] || null])),
   });
@@ -249,9 +228,10 @@ export async function handlePayCheckout(request, env) {
     });
   }
   const client = waffoClient(env);
-  const resolved = client && (await tester(request, env)) ? await resolvePackProducts(env, client).catch(() => ({})) : {};
+  const allowed = await tester(request, env);
+  const resolved = client && allowed ? await resolvePackProducts(env, client).catch(() => ({})) : {};
   const productId = resolved[pack.id] || null;
-  if (!await tester(request, env) || !client || !productId || !env.WAFFO_STORE_ID || !env.SHIPSITE_PROJECT_ID) {
+  if (!allowed || !client || !productId || !env.WAFFO_STORE_ID || !env.SHIPSITE_PROJECT_ID) {
     return humanPage(env, {
       title: "Checkout not connected — Cover Letter Generator Online",
       heading: "Checkout is not connected yet",

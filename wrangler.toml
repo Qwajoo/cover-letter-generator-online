@@ -32,7 +32,7 @@ PAYMENT_PROVIDER = "waffo"
 PAYMENT_KEY_MODE = "test"
 WAFFO_STORE_ID = "STO_0za2BjXzNoy8jATAcntism"
 WAFFO_PRODUCT_PACK_25 = "PROD_18DBNlvvuRSwj3uNHqTCBX"
-WAFFO_PRODUCT_PACK_100 = ""
+WAFFO_PRODUCT_PACK_100 = "PROD_7khg0tYjrolthE2Gzc8OYh"
 
 [env.preview]
 name = "coverlettergeneratoronline-com-preview"
@@ -59,7 +59,7 @@ PAYMENT_PROVIDER = "waffo"
 PAYMENT_KEY_MODE = "test"
 WAFFO_STORE_ID = "STO_0za2BjXzNoy8jATAcntism"
 WAFFO_PRODUCT_PACK_25 = "PROD_18DBNlvvuRSwj3uNHqTCBX"
-WAFFO_PRODUCT_PACK_100 = ""
+WAFFO_PRODUCT_PACK_100 = "PROD_7khg0tYjrolthE2Gzc8OYh"
 
 [[env.preview.d1_databases]]
 binding = "DB"

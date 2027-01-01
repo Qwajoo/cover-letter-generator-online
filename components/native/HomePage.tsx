@@ -43,10 +43,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div className="ss-hero">
           <div className="clgo-container">
             <h1>{content.h1}</h1>
-            <section id="tool" aria-label={tool?.title ?? undefined}>
-              <CoverLetterTool strings={t} offer={ENTRY_OFFER} lang={config.language} />
-            </section>
-            <div className="ss-hero-intro">{rich(content.heroText)}</div>
+            <p className="ss-hero-intro">{rich(content.heroText)}</p>
             <div className="hero-ctas">
               {content.ctas.map((cta) => (
                 <a key={cta.href} className={cta.primary ? "ss-primary" : "hero-quiet"} href={cta.href}>
@@ -54,7 +51,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </a>
               ))}
             </div>
-
+            <section id="tool" aria-label={tool?.title ?? undefined}>
+              <CoverLetterTool strings={t} offer={ENTRY_OFFER} lang={config.language} />
+            </section>
           </div>
         </div>
         <div className="ss-status-strip">
@@ -65,11 +64,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </div>
 
-        {content.sections.map((section) => (
-          <div key={section.id} className="editorial-section">
-        {section === tool ? <Section title={tool.title} lead={rich(tool.body)} /> : null}
+        {tool ? <Section title={tool.title} lead={rich(tool.body)} /> : null}
 
-        {section === how ? (
+        {how ? (
           <Section id={how.id} title={how.title} lead={rich(how.body)}>
             <Points
               ordered
@@ -78,7 +75,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {section === examples ? (
+        {examples ? (
           <Section id={examples.id} title={examples.title} lead={rich(examples.body)}>
             <div className="split-rail">
               <Cards>
@@ -99,7 +96,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {section === freePaid ? (
+        {freePaid ? (
           <Section id={freePaid.id} title={freePaid.title} lead={rich(freePaid.body)}>
             {freePaid.table ? (
               <>
@@ -141,7 +138,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {section === limits ? (
+        {limits ? (
           <Section id={limits.id} title={limits.title} lead={rich(limits.body)}>
             <Points
               items={(limits.items ?? []).map((item) => ({ title: item.title, text: rich(item.body) }))}
@@ -149,7 +146,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {section === faqSection && content.faq ? (
+        {faqSection && content.faq ? (
           <Section id={faqSection.id} title={faqSection.title} lead={rich(faqSection.body)}>
             <Faq
               items={(content.faq ?? []).map((entry) => ({
@@ -160,7 +157,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {section === closing ? (
+        {closing ? (
           <Closing id={closing.id}
             title={closing.title}
             line={rich(closing.body)}
@@ -171,8 +168,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             }
           />
         ) : null}
-          </div>
-        ))}
       </main>
       <SiteFooter />
     </>

@@ -858,9 +858,9 @@
       "Generates an editable, job-description-tailored cover letter draft from a pasted resume (or resume text) and a pasted job posting, free, without login, in the visitor's browser."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1076,15 +1076,6 @@
   "footerNote": "Cover Letter Generator Online is an independent service, not affiliated with or endorsed by any employer, job board or applicant tracking system. Drafts are preparation you review and submit yourself; the site never guarantees interviews or screening outcomes.",
   "contactEmail": "hello@coverlettergeneratoronline.com",
   "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-JNVMED7DPL",
-    "clarity": "10212ekggc0",
-    "gtm": "GTM-5ZVFGVJ9",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "coverlettergeneratoronline.com"
-    }
-  },
   "qualityData": {
     "cloudUploads": true,
     "retentionDays": 7,
@@ -1092,6 +1083,15 @@
     "uploadNotice": {
       "notice": "Uploaded files are deleted automatically after 7 days; until then they may be used to improve quality. You can switch this off.",
       "optOut": "Allow use to improve quality"
+    }
+  },
+  "analyticsTags": {
+    "ga4": "G-JNVMED7DPL",
+    "clarity": "10212ekggc0",
+    "gtm": "GTM-5ZVFGVJ9",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "coverlettergeneratoronline.com"
     }
   }
 }

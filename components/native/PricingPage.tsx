@@ -1,10 +1,18 @@
-// Show the approved packs without a checkout action while sales are paused.
+// The pricing page: the packs first (what a credit buys, what it costs,
+// that it is one-time and never expires), then the comparison table, then
+// the answers. Prices are the contract's; checkout is not open yet, so each
+// paid card's action is its real checkout entry point in its pending state —
+// pressing it reaches that tier's /api/pay/checkout, which answers a
+// plain-language page until the store opens.
 
 import { Cards, Faq, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { paragraphsOf, rich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
+
+/** Item index → tier id; the two credit packs are fixed by the selling contract. */
+const PLAN_IDS = ["pack-25", "pack-100"];
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -15,9 +23,14 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <div className="ss-hero">
           <div className="clgo-container">
             <h1>{content.h1}</h1>
-            <div className="ss-hero-intro">{rich(content.heroText)}</div>
-            <p className="availability">{t.planSoonChip}</p>
-            <a href="/#tool" className="hero-quiet">{t.generate}</a>
+            <p className="ss-hero-intro">{rich(content.heroText)}</p>
+            <div className="hero-ctas">
+              {content.ctas.map((cta) => (
+                <a key={cta.href} className={cta.primary ? "ss-primary" : "hero-quiet"} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -29,7 +42,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             lead={rich(section.body)}
             band={index % 2 === 1}
           >
-            {section.id === "faq" && content.faq && <Faq items={content.faq.map(entry => ({question: entry.question, answer: rich(entry.answer)}))} />}
             {section.id === "plans" && section.items ? (
               <div className="plans-grid">
                 {section.items.map((item, itemIndex) => (
@@ -38,8 +50,19 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     className={itemIndex === 1 ? "plan-card is-featured" : "plan-card"}
                   >
                     <h3>{item.title}</h3>
-                    <strong className="pack-price">{item.body.slice(0, item.body.indexOf(". ")+1)}</strong>
-                    {paragraphsOf(item.body.slice(item.body.indexOf(". ")+2), item.title)}
+                    {paragraphsOf(item.body, item.title)}
+                    <div className="plan-action">
+                      <a
+                        className="plan-cta"
+                        href={`/api/pay/checkout?plan=${PLAN_IDS[itemIndex]}`}
+                        data-shipsite-checkout
+                        data-product={PLAN_IDS[itemIndex]}
+                        rel="nofollow"
+                      >
+                        {t.planBuyLabel}
+                      </a>
+                      <p className="plan-note">{t.planSoonChip}</p>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -93,6 +116,16 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           </Section>
         ))}
 
+        {content.faq ? (
+          <Section title={t.faqHeading}>
+            <Faq
+              items={content.faq.map((entry) => ({
+                question: entry.question,
+                answer: rich(entry.answer),
+              }))}
+            />
+          </Section>
+        ) : null}
       </main>
       <SiteFooter />
     </>
