@@ -6,816 +6,314 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Cover Letter Generator — Tailored to the Job Description",
-    "description": "Paste a resume and job description, get a human-sounding tailored cover letter free, no login. Cliché rewrite, Human-Voice score, clean DOCX/PDF export.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Cover Letter Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "24f5a8b9ab063b277bbbd30f78ed7e00a674a603d86d5285ae62f9b814015f61",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:4e7f71f2fac68dfb523eeeb898734789d66fd7aeca27076ad319296ce027e2aa",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Cover Letter Generator Pricing — One-Time Credit Packs",
-    "description": "Cover letter generator pricing in one-time credit packs: buy credits once, use them whenever. Free browser drafts, no subscription, credits never expire.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "faf5fe704c2edd807ddd09873621e4a4a515fd650b6e673b299757eb2a5db1c8",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:7ec07813f897f002c7b13220bf3d9e7b351e353f82284056d37c4f2b31ebea8e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Cover Letter Generator Online",
-    "description": "How Cover Letter Generator Online handles resume text, job postings, account email and payments: what is processed where, what is kept and what is not.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5cb6473012d9ad53cf7eeb43e8733779e1c17df13e9c49d81e62c9cda83fd175",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:601973778196688342e9b19c40da9302f8f9907032654b1c654d54db21db503b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Cover Letter Generator Online",
-    "description": "Terms for using Cover Letter Generator Online: acceptable use, liability limits, termination and our independence from the hiring platforms we name.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c5fc91582dbcb5a66beee6e970187b3261369e620d20822f334a96f01fcb38a2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:435e2e64083b556b3a84ab26575b5799b6437d1375044f69b22897b3f882049b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Cover Letter Generator Online",
-    "description": "Contact Cover Letter Generator Online by form: report a draft that looks wrong, ask a billing question, request data deletion or suggest a feature.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact Cover Letter Generator Online",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "75f4699d8351ee5fe208ff038a4ff210f60ea7e94021fb848fd71c1ce7eb8513",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:869da3e45382dc1512285ff6c1abdd69d7401a48374b3926652a4c321ed94f4a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies — Cover Letter Generator Online",
-    "description": "The cookies Cover Letter Generator Online uses: only what sign-in and checkout need. No advertising or tracking cookies, and how to clear them.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies — Cover Letter Generator Online",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4a7f5d0e954b874e96f5a997b5f337917d1fe5ab06146e9a2986e497145efaea",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:45ff0b9bf1c8faadc7ec37153f21b90e7fee59ea14598fd835d77f5415104b8e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy — Cover Letter Generator Online",
-    "description": "Refund policy for Cover Letter Generator Online credit packs: when a refund is possible, how to request one and how long it takes to arrive.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy — Cover Letter Generator Online",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "096dc1f15a9ce8b44c1cfa974815dd0449aab2d1abd5748b702b4990515ce7e7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:44b688b3561d0fc6fa64e6940be1a13066b40008a2df992cad843a6d3514e1b9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-31"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Cover Letter Generator — Tailored to the Job Description",
+      "description": "Paste a resume and job description, get a human-sounding tailored cover letter free, no login. Cliché rewrite, Human-Voice score, clean DOCX/PDF export.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Cover Letter Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "24f5a8b9ab063b277bbbd30f78ed7e00a674a603d86d5285ae62f9b814015f61",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:4e7f71f2fac68dfb523eeeb898734789d66fd7aeca27076ad319296ce027e2aa",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Cover Letter Generator Pricing — One-Time Credit Packs",
+      "description": "Cover letter generator pricing in one-time credit packs: buy credits once, use them whenever. Free browser drafts, no subscription, credits never expire.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "faf5fe704c2edd807ddd09873621e4a4a515fd650b6e673b299757eb2a5db1c8",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:7ec07813f897f002c7b13220bf3d9e7b351e353f82284056d37c4f2b31ebea8e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Cover Letter Generator Online",
+      "description": "How Cover Letter Generator Online handles resume text, job postings, account email and payments: what is processed where, what is kept and what is not.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5cb6473012d9ad53cf7eeb43e8733779e1c17df13e9c49d81e62c9cda83fd175",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:601973778196688342e9b19c40da9302f8f9907032654b1c654d54db21db503b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Cover Letter Generator Online",
+      "description": "Terms for using Cover Letter Generator Online: acceptable use, liability limits, termination and our independence from the hiring platforms we name.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c5fc91582dbcb5a66beee6e970187b3261369e620d20822f334a96f01fcb38a2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:435e2e64083b556b3a84ab26575b5799b6437d1375044f69b22897b3f882049b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Cover Letter Generator Online",
+      "description": "Contact Cover Letter Generator Online by form: report a draft that looks wrong, ask a billing question, request data deletion or suggest a feature.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact Cover Letter Generator Online",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "75f4699d8351ee5fe208ff038a4ff210f60ea7e94021fb848fd71c1ce7eb8513",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:869da3e45382dc1512285ff6c1abdd69d7401a48374b3926652a4c321ed94f4a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Cover Letter Generator Online",
+      "description": "The cookies Cover Letter Generator Online uses: only what sign-in and checkout need. No advertising or tracking cookies, and how to clear them.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Cover Letter Generator Online",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4a7f5d0e954b874e96f5a997b5f337917d1fe5ab06146e9a2986e497145efaea",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:45ff0b9bf1c8faadc7ec37153f21b90e7fee59ea14598fd835d77f5415104b8e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Cover Letter Generator Online",
+      "description": "Refund policy for Cover Letter Generator Online credit packs: when a refund is possible, how to request one and how long it takes to arrive.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy — Cover Letter Generator Online",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "096dc1f15a9ce8b44c1cfa974815dd0449aab2d1abd5748b702b4990515ce7e7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:44b688b3561d0fc6fa64e6940be1a13066b40008a2df992cad843a6d3514e1b9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    }
+  ],
   "nav": [
-  {
-    "label": "Cover Letter Generator",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Cover Letter Generator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#ecf1e8",
-  "surface": "#ffffff",
-  "text": "#13201b",
-  "accent": "#0e3b2c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "workbench-first: one forest-green band holds a compact title",
-  "navigationModel": "header: square mark and text brand left, Cover Letter Genera",
-  "heroComposition": "compact single-line title on the forest field, the two-pane",
-  "radiusFamily": "one nested family: 10px on the tool frame, the letter sheet",
-  "buttonGeometry": "flat solid rounded rectangles, 48px minimum height, sentence",
-  "surfaceTreatment": "white sheets sit flat on the forest field and on the paper g",
-  "backgroundTexture": "none: flat deep forest green above the fold on the home and",
-  "dataDisplay": "the draft as a proof sheet: paragraph rows with a green-ink",
-  "iconLanguage": "sparse 1.75px single-weight line icons in deep green: copy,",
-  "sectionSequence": [
-    "tool-workbench",
-    "one-line-status-strip",
-    "how-it-works-steps",
-    "worked-example-narrative-verification-datagrid",
-    "free-vs-credit-packs-table-and-notes",
-    "limitations-notes",
-    "faq",
-    "closing-link-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "letter sheet paragraphs and margin notes rise in staggered w",
-    "the score bar fills once to its value on success",
-    "copy confirms in place with a brief tick label on the button"
-  ],
-  "typeScale": 1.3,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#ecf1e8",
     "surface": "#ffffff",
     "text": "#13201b",
     "accent": "#0e3b2c",
-    "secondary": "#f0b03c",
-    "gradient": {
-      "angle": 180,
-      "from": "#d1dbd1",
-      "to": "#a9bab0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "workbench-first: one forest-green band holds a compact title",
+    "navigationModel": "header: square mark and text brand left, Cover Letter Genera",
+    "heroComposition": "compact single-line title on the forest field, the two-pane",
+    "radiusFamily": "one nested family: 10px on the tool frame, the letter sheet",
+    "buttonGeometry": "flat solid rounded rectangles, 48px minimum height, sentence",
+    "surfaceTreatment": "white sheets sit flat on the forest field and on the paper g",
+    "backgroundTexture": "none: flat deep forest green above the fold on the home and",
+    "dataDisplay": "the draft as a proof sheet: paragraph rows with a green-ink",
+    "iconLanguage": "sparse 1.75px single-weight line icons in deep green: copy,",
+    "sectionSequence": [
+      "tool-workbench",
+      "one-line-status-strip",
+      "how-it-works-steps",
+      "worked-example-narrative-verification-datagrid",
+      "free-vs-credit-packs-table-and-notes",
+      "limitations-notes",
+      "faq",
+      "closing-link-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "letter sheet paragraphs and margin notes rise in staggered w",
+      "the score bar fills once to its value on success",
+      "copy confirms in place with a brief tick label on the button"
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ecf1e8",
+      "surface": "#ffffff",
+      "text": "#13201b",
+      "accent": "#0e3b2c",
+      "secondary": "#f0b03c",
+      "gradient": {
+        "angle": 180,
+        "from": "#d1dbd1",
+        "to": "#a9bab0"
+      },
+      "font": "'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "headingFont": "'Spectral', Georgia, 'Times New Roman', serif"
     },
-    "font": "'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    "headingFont": "'Spectral', Georgia, 'Times New Roman', serif"
-  },
-  "variantDefaults": {
-    "hero": "compact tool title only, Spectral 600 at the display step, p",
-    "tool": "one bounded white workbench spanning the full 1200px content",
-    "primaryButton": "gold #F0B03C fill with a 2px solid #8A5E00 border (5.7:1 edg",
-    "secondaryButton": "white fill, 2px solid #13201B border, ink 600 label at 17px,",
-    "input": "white fill, 2px solid #567263 edge (5.3:1 on white), 6px cor",
-    "select": "same fill, 2px #567263 edge, focus and disabled as text inpu",
-    "pill": "small rounded match pills: covered in pale green, missing in",
-    "cards": "white flat cards on the ground, 10px corners, 20px padding,",
-    "faq": "collapsed white rows with 10px corners, sentence-case questi",
-    "table": "real tables only where data compares: tinted header, 1px cel",
-    "statusStrip": "one quiet line on the forest-green field under the frame, sa",
-    "actions": "the page's one closing: a gold link button with the tool's o"
-  },
-  "aestheticDirection": "proof-sheet green ink: one full-bleed forest-green desk with",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "compact tool title only, Spectral 600 at the display step, p",
+      "tool": "one bounded white workbench spanning the full 1200px content",
+      "primaryButton": "gold #F0B03C fill with a 2px solid #8A5E00 border (5.7:1 edg",
+      "secondaryButton": "white fill, 2px solid #13201B border, ink 600 label at 17px,",
+      "input": "white fill, 2px solid #567263 edge (5.3:1 on white), 6px cor",
+      "select": "same fill, 2px #567263 edge, focus and disabled as text inpu",
+      "pill": "small rounded match pills: covered in pale green, missing in",
+      "cards": "white flat cards on the ground, 10px corners, 20px padding,",
+      "faq": "collapsed white rows with 10px corners, sentence-case questi",
+      "table": "real tables only where data compares: tinted header, 1px cel",
+      "statusStrip": "one quiet line on the forest-green field under the frame, sa",
+      "actions": "the page's one closing: a gold link button with the tool's o"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "312 words, and none of them \"thrilled\".",
-    "lede": "Paste your resume and the posting; get an editable, tailored letter with a 0–100 Human-Voice score and the clichés to cut."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "brand left, three links close together, sign-in quiet at rig",
-        "collapse": "stack"
+    "aestheticDirection": "proof-sheet green ink: one full-bleed forest-green desk with",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "row",
-        "variant": "first-screen workbench band: one column on the forest field,",
-        "children": [
-          {
-            "type": "stack",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "compact single-line tool title on the green field; no eyebro",
-                "source": "tool",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "variant": "two-pane paste-and-sheet workbench: left paste column (resum",
-                "source": "tool",
-                "emphasis": "lead",
-                "collapse": "stack",
-                "capability": "tailored-draft-generator",
-                "motion": "the sheet's paragraphs and margin notes rise in on Generate;"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "statusStrip",
-        "variant": "one quiet line under the frame: free on your device, no sign",
-        "source": "tool",
-        "emphasis": "quiet"
-      },
-      {
-        "type": "row",
-        "variant": "how-it-works band on paper",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "section heading and lead paragraph at body measure",
-            "source": "how-it-works",
-            "span": 12
-          },
-          {
-            "type": "steps",
-            "variant": "four numbered steps, numbers plain at body size, title bold",
-            "source": "how-it-works",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "worked example split: narrative left, verification data righ",
-        "children": [
-          {
-            "type": "stack",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "section heading and intro",
-                "source": "worked-examples"
-              },
-              {
-                "type": "cards",
-                "variant": "plain note cards: one per example item, no icons, quote para",
-                "source": "worked-examples"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "dataGrid",
-                "variant": "the three verification checks of the sample run: check | wha",
-                "source": "worked-examples",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "section heading and lead paragraph",
-                "source": "free-vs-paid"
-              },
-              {
-                "type": "table",
-                "variant": "three-column free vs credit-pack table, caption above, tabul",
-                "source": "free-vs-paid",
-                "collapse": "scroll",
-                "mobilePresentation": "cards"
-              },
-              {
-                "type": "cards",
-                "variant": "four note cards on market pricing and when a pack earns its",
-                "source": "free-vs-paid"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "section heading and one-line lead",
-                "source": "limitations"
-              },
-              {
-                "type": "cards",
-                "variant": "limitation notes in a two-column grid, title bold then body,",
-                "source": "limitations"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "section heading and lead",
-                "source": "faq"
-              },
-              {
-                "type": "faq",
-                "variant": "collapsed light rows, sentence-case questions, chevron",
-                "source": "faq"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "actions",
-            "variant": "the page's one closing: a gold link button with the tool's v",
-            "source": "closing",
-            "emphasis": "lead",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "footer",
-        "variant": "forest green footer, grouped links, independence note"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0.7,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "pricing band: compact headline on the forest field, then car",
-          "children": [
-            {
-              "type": "stack",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "short pricing h1 and one-line hero text on the green field;",
-                  "source": "plans"
-                },
-                {
-                  "type": "cards",
-                  "variant": "four plan cards side by side: Free (outline), 25 Credits, 50",
-                  "source": "plans",
-                  "collapse": "stack"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "pack comparison table, 50 Credits column tinted, prices tabu",
-                  "source": "comparison",
-                  "collapse": "scroll",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "faq",
-                  "variant": "collapsed rows for refunds, account at checkout, what a cred",
-                  "source": "comparison"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "one quiet closing link: Start a free draft, to the home tool",
-              "source": "plans",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "312 words, and none of them \"thrilled\".",
+      "lede": "Paste your resume and the posting; get an editable, tailored letter with a 0–100 Human-Voice score and the clichés to cut."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "contact split: form first in the source order so it lands fi",
-          "children": [
-            {
-              "type": "stack",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "compact page title on the forest field",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "alert",
-                  "variant": "inline status line under the button: sent confirmation or th",
-                  "emphasis": "quiet"
-                }
-              ]
-            },
-            {
-              "type": "stack",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "section heading and four guidance notes as titled paragraphs",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "variant": "what we cannot help with, one plain paragraph block",
-                  "source": "limits"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stack",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "document title and lede on the forest field, no picture",
-                  "source": "data-we-process"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section at reading measure",
-                  "source": "data-we-process"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "processors"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "retention"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section with inline link to the contact form",
-                  "source": "rights"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stack",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "document title and lede on the forest field, no picture",
-                  "source": "acceptable-use"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section with its listed prohibitions",
-                  "source": "acceptable-use"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "reporting"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "liability"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "termination"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "independence"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stack",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "document title and lede on the forest field, no picture",
-                  "source": "cookie-categories"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section with the two cookie categories",
-                  "source": "cookie-categories"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "consent-withdrawal"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stack",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "document title and lede on the forest field, no picture",
-                  "source": "eligibility"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "eligibility"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section with inline link to the contact form",
-                  "source": "process"
-                },
-                {
-                  "type": "prose",
-                  "variant": "document section",
-                  "source": "timing"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -997,497 +495,1021 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "pricing band: compact headline on the forest field, then car",
+            "children": [
+              {
+                "type": "stack",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "short pricing h1 and one-line hero text on the green field;",
+                    "source": "plans"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "four plan cards side by side: Free (outline), 25 Credits, 50",
+                    "source": "plans",
+                    "collapse": "stack"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "pack comparison table, 50 Credits column tinted, prices tabu",
+                    "source": "comparison",
+                    "collapse": "scroll",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "collapsed rows for refunds, account at checkout, what a cred",
+                    "source": "comparison"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one quiet closing link: Start a free draft, to the home tool",
+                "source": "plans",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "contact split: form first in the source order so it lands fi",
+            "children": [
+              {
+                "type": "stack",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "compact page title on the forest field",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "alert",
+                    "variant": "inline status line under the button: sent confirmation or th",
+                    "emphasis": "quiet"
+                  }
+                ]
+              },
+              {
+                "type": "stack",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "section heading and four guidance notes as titled paragraphs",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "what we cannot help with, one plain paragraph block",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "stack",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "document title and lede on the forest field, no picture",
+                    "source": "data-we-process"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section at reading measure",
+                    "source": "data-we-process"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "processors"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "retention"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section with inline link to the contact form",
+                    "source": "rights"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "stack",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "document title and lede on the forest field, no picture",
+                    "source": "acceptable-use"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section with its listed prohibitions",
+                    "source": "acceptable-use"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "reporting"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "liability"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "termination"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "independence"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "stack",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "document title and lede on the forest field, no picture",
+                    "source": "cookie-categories"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section with the two cookie categories",
+                    "source": "cookie-categories"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "consent-withdrawal"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "stack",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "document title and lede on the forest field, no picture",
+                    "source": "eligibility"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "eligibility"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section with inline link to the contact form",
+                    "source": "process"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "document section",
+                    "source": "timing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "brand left, three links close together, sign-in quiet at rig",
+            "collapse": "stack"
+          },
+          {
+            "type": "row",
+            "variant": "first-screen workbench band: one column on the forest field,",
+            "children": [
+              {
+                "type": "stack",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "compact single-line tool title on the green field; no eyebro",
+                    "source": "tool",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "two-pane paste-and-sheet workbench: left paste column (resum",
+                    "source": "tool",
+                    "emphasis": "lead",
+                    "collapse": "stack",
+                    "capability": "tailored-draft-generator",
+                    "motion": "the sheet's paragraphs and margin notes rise in on Generate;"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "statusStrip",
+            "variant": "one quiet line under the frame: free on your device, no sign",
+            "source": "tool",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "row",
+            "variant": "how-it-works band on paper",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "section heading and lead paragraph at body measure",
+                "source": "how-it-works",
+                "span": 12
+              },
+              {
+                "type": "steps",
+                "variant": "four numbered steps, numbers plain at body size, title bold",
+                "source": "how-it-works",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "worked example split: narrative left, verification data righ",
+            "children": [
+              {
+                "type": "stack",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "section heading and intro",
+                    "source": "worked-examples"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "plain note cards: one per example item, no icons, quote para",
+                    "source": "worked-examples"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "the three verification checks of the sample run: check | wha",
+                    "source": "worked-examples",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "section heading and lead paragraph",
+                    "source": "free-vs-paid"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "three-column free vs credit-pack table, caption above, tabul",
+                    "source": "free-vs-paid",
+                    "collapse": "scroll",
+                    "mobilePresentation": "cards"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "four note cards on market pricing and when a pack earns its",
+                    "source": "free-vs-paid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "section heading and one-line lead",
+                    "source": "limitations"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "limitation notes in a two-column grid, title bold then body,",
+                    "source": "limitations"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "section heading and lead",
+                    "source": "faq"
+                  },
+                  {
+                    "type": "faq",
+                    "variant": "collapsed light rows, sentence-case questions, chevron",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "the page's one closing: a gold link button with the tool's v",
+                "source": "closing",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "forest green footer, grouped links, independence note"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "tailored-draft-generator",
-    "title": "Tailored cover letter draft",
-    "jtbd": "Generates an editable, job-description-tailored cover letter draft from a pasted resume (or resume text) and a pasted job posting, free, without login, in the visitor's browser.",
-    "inputs": [
-      {
-        "id": "resume",
-        "kind": "text",
-        "label": "Resume text",
-        "placeholder": "Paste your resume — job titles, dates, skills, numbers",
-        "required": true,
-        "multiline": true
-      },
-      {
-        "id": "job",
-        "kind": "text",
-        "label": "Job description",
-        "placeholder": "Paste the full job posting, requirements included",
-        "required": true,
-        "multiline": true,
-        "typical": {
+    {
+      "id": "tailored-draft-generator",
+      "title": "Tailored cover letter draft",
+      "jtbd": "Generates an editable, job-description-tailored cover letter draft from a pasted resume (or resume text) and a pasted job posting, free, without login, in the visitor's browser.",
+      "inputs": [
+        {
+          "id": "resume",
           "kind": "text",
-          "profile": "a full job posting, 150–800 words"
+          "label": "Resume text",
+          "placeholder": "Paste your resume — job titles, dates, skills, numbers",
+          "required": true,
+          "multiline": true
+        },
+        {
+          "id": "job",
+          "kind": "text",
+          "label": "Job description",
+          "placeholder": "Paste the full job posting, requirements included",
+          "required": true,
+          "multiline": true,
+          "typical": {
+            "kind": "text",
+            "profile": "a full job posting, 150–800 words"
+          }
+        },
+        {
+          "id": "tone",
+          "kind": "select",
+          "label": "Tone",
+          "options": [
+            {
+              "value": "professional",
+              "label": "Professional"
+            },
+            {
+              "value": "warm",
+              "label": "Warm"
+            },
+            {
+              "value": "direct",
+              "label": "Direct"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name (optional)"
+        },
+        {
+          "id": "company",
+          "kind": "text",
+          "label": "Company (optional)"
+        },
+        {
+          "id": "role",
+          "kind": "text",
+          "label": "Role title (optional)"
         }
+      ],
+      "output": {
+        "label": "Your tailored cover letter",
+        "description": "A 3–4 paragraph, 250–400 word editable letter built from the resume's own numbers and the posting's stated requirements, shown on a letter sheet with: a 0–100 Human-Voice score, the word count, a requ"
       },
-      {
-        "id": "tone",
-        "kind": "select",
-        "label": "Tone",
-        "options": [
-          {
-            "value": "professional",
-            "label": "Professional"
+      "acceptance": [
+        {
+          "id": "marketing-specialist",
+          "given": {
+            "resume": "Jordan Reyes — Marketing Coordinator, 2022–2025. Managed a $40,000 annual email budget, grew the subscriber list from 9,000 to 24,000, ran 60+ campaign sends in Mailchimp. Skills: copywriting, A/B testing, reporting.",
+            "job": "Marketing Specialist at Northwind Software. We need hands-on email marketing experience, HubSpot familiarity and a data-driven approach to campaign optimization. You will own lifecycle campaigns, report on results and partner with design.",
+            "tone": "professional",
+            "name": "Jordan Reyes",
+            "company": "Northwind Software",
+            "role": "Marketing Specialist"
           },
-          {
-            "value": "warm",
-            "label": "Warm"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Northwind Software"
+            },
+            {
+              "kind": "contains",
+              "value": "24,000"
+            },
+            {
+              "kind": "contains",
+              "value": "email marketing"
+            },
+            {
+              "kind": "contains",
+              "value": "Human-Voice"
+            },
+            {
+              "kind": "contains",
+              "value": "words"
+            }
+          ]
+        },
+        {
+          "id": "career-change",
+          "given": {
+            "resume": "Five years teaching high-school mathematics. Raised class average 14 points by restructuring homework. Evening coursework in Python and SQL; two volunteer data projects presenting findings.",
+            "job": "Junior Data Analyst at Brightline. Requirements: SQL, spreadsheet modelling, and experience presenting findings to non-technical stakeholders.",
+            "tone": "warm"
           },
-          {
-            "value": "direct",
-            "label": "Direct"
-          }
-        ]
-      },
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name (optional)"
-      },
-      {
-        "id": "company",
-        "kind": "text",
-        "label": "Company (optional)"
-      },
-      {
-        "id": "role",
-        "kind": "text",
-        "label": "Role title (optional)"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Brightline"
+            },
+            {
+              "kind": "contains",
+              "value": "SQL"
+            },
+            {
+              "kind": "contains",
+              "value": "14 points"
+            },
+            {
+              "kind": "contains",
+              "value": "Human-Voice"
+            }
+          ]
+        },
+        {
+          "id": "missing-job",
+          "given": {
+            "resume": "Three years as a retail shift supervisor; ran a team of six and cut stock loss by 18 percent.",
+            "job": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste the job description"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "missing-resume",
+          "given": {
+            "resume": "",
+            "job": "Marketing Specialist at Northwind Software. Requirements: email marketing, HubSpot, data-driven campaign optimization."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Paste your resume"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The resume and job posting are processed in the visitor's browser and never uploaded; no account is created. Paid cloud generations are a separate step that sends the input to the site's server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Generates an editable, job-description-tailored cover letter draft from a pasted resume (or resume text) and a pasted job posting, free, without login, in the visitor's browser."
     ],
-    "output": {
-      "label": "Your tailored cover letter",
-      "description": "A 3–4 paragraph, 250–400 word editable letter built from the resume's own numbers and the posting's stated requirements, shown on a letter sheet with: a 0–100 Human-Voice score, the word count, a requ"
-    },
-    "acceptance": [
-      {
-        "id": "marketing-specialist",
-        "given": {
-          "resume": "Jordan Reyes — Marketing Coordinator, 2022–2025. Managed a $40,000 annual email budget, grew the subscriber list from 9,000 to 24,000, ran 60+ campaign sends in Mailchimp. Skills: copywriting, A/B testing, reporting.",
-          "job": "Marketing Specialist at Northwind Software. We need hands-on email marketing experience, HubSpot familiarity and a data-driven approach to campaign optimization. You will own lifecycle campaigns, report on results and partner with design.",
-          "tone": "professional",
-          "name": "Jordan Reyes",
-          "company": "Northwind Software",
-          "role": "Marketing Specialist"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Northwind Software"
-          },
-          {
-            "kind": "contains",
-            "value": "24,000"
-          },
-          {
-            "kind": "contains",
-            "value": "email marketing"
-          },
-          {
-            "kind": "contains",
-            "value": "Human-Voice"
-          },
-          {
-            "kind": "contains",
-            "value": "words"
-          }
-        ]
-      },
-      {
-        "id": "career-change",
-        "given": {
-          "resume": "Five years teaching high-school mathematics. Raised class average 14 points by restructuring homework. Evening coursework in Python and SQL; two volunteer data projects presenting findings.",
-          "job": "Junior Data Analyst at Brightline. Requirements: SQL, spreadsheet modelling, and experience presenting findings to non-technical stakeholders.",
-          "tone": "warm"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Brightline"
-          },
-          {
-            "kind": "contains",
-            "value": "SQL"
-          },
-          {
-            "kind": "contains",
-            "value": "14 points"
-          },
-          {
-            "kind": "contains",
-            "value": "Human-Voice"
-          }
-        ]
-      },
-      {
-        "id": "missing-job",
-        "given": {
-          "resume": "Three years as a retail shift supervisor; ran a team of six and cut stock loss by 18 percent.",
-          "job": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste the job description"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "missing-resume",
-        "given": {
-          "resume": "",
-          "job": "Marketing Specialist at Northwind Software. Requirements: email marketing, HubSpot, data-driven campaign optimization."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Paste your resume"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The resume and job posting are processed in the visitor's browser and never uploaded; no account is created. Paid cloud generations are a separate step that sends the input to the site's server."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Generates an editable, job-description-tailored cover letter draft from a pasted resume (or resume text) and a pasted job posting, free, without login, in the visitor's browser."],"requiresAuth":true,"requiresBilling":true},
+    "requiresAuth": true,
+    "requiresBilling": true
+  },
   "publicSalesAllowed": true,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1d9eecea5738bebf753eacf47f234d65a441c713260857ae523f91dbf28a29b5",
   "assetPlan": [
-  {
-    "path": "/images/entities/free-draft.svg",
-    "subject": "Standard tailored draft",
-    "purpose": "",
-    "alt": "Standard tailored draft",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "free-draft",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/score-both.svg",
-    "subject": "Human-Voice score and cliché list",
-    "purpose": "",
-    "alt": "Human-Voice score and cliché list",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "score-both",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/kit-paid.svg",
-    "subject": "Three-tone application kit",
-    "purpose": "",
-    "alt": "Three-tone application kit",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "kit-paid",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/annotations.svg",
-    "subject": "Requirement-match annotations",
-    "purpose": "",
-    "alt": "Requirement-match annotations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "annotations",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/export.svg",
-    "subject": "DOCX/PDF export",
-    "purpose": "",
-    "alt": "DOCX/PDF export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pack-25.svg",
-    "subject": "25 Credits",
-    "purpose": "",
-    "alt": "25 Credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pack-25",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pack-50.svg",
-    "subject": "50 Credits",
-    "purpose": "",
-    "alt": "50 Credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pack-50",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pack-100.svg",
-    "subject": "100 Credits",
-    "purpose": "",
-    "alt": "100 Credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pack-100",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-prices.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-prices",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-credits.svg",
-    "subject": "Credits",
-    "purpose": "",
-    "alt": "Credits",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-credits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-per-letter.svg",
-    "subject": "Price per letter",
-    "purpose": "",
-    "alt": "Price per letter",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-per-letter",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-kit.svg",
-    "subject": "Multi-variant kit on a stronger model",
-    "purpose": "",
-    "alt": "Multi-variant kit on a stronger model",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-kit",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-cliche.svg",
-    "subject": "AI-cliche rewriting",
-    "purpose": "",
-    "alt": "AI-cliche rewriting",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-cliche",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-export.svg",
-    "subject": "Clean DOCX/PDF download",
-    "purpose": "",
-    "alt": "Clean DOCX/PDF download",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/pricing-buyer.svg",
-    "subject": "Best for",
-    "purpose": "",
-    "alt": "Best for",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "pricing-buyer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/free-draft.svg",
+      "subject": "Standard tailored draft",
+      "purpose": "",
+      "alt": "Standard tailored draft",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "free-draft",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/score-both.svg",
+      "subject": "Human-Voice score and cliché list",
+      "purpose": "",
+      "alt": "Human-Voice score and cliché list",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "score-both",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/kit-paid.svg",
+      "subject": "Three-tone application kit",
+      "purpose": "",
+      "alt": "Three-tone application kit",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "kit-paid",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/annotations.svg",
+      "subject": "Requirement-match annotations",
+      "purpose": "",
+      "alt": "Requirement-match annotations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "annotations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/export.svg",
+      "subject": "DOCX/PDF export",
+      "purpose": "",
+      "alt": "DOCX/PDF export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pack-25.svg",
+      "subject": "25 Credits",
+      "purpose": "",
+      "alt": "25 Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pack-25",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pack-50.svg",
+      "subject": "50 Credits",
+      "purpose": "",
+      "alt": "50 Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pack-50",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pack-100.svg",
+      "subject": "100 Credits",
+      "purpose": "",
+      "alt": "100 Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pack-100",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-prices.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-prices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-credits.svg",
+      "subject": "Credits",
+      "purpose": "",
+      "alt": "Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-per-letter.svg",
+      "subject": "Price per letter",
+      "purpose": "",
+      "alt": "Price per letter",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-per-letter",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-kit.svg",
+      "subject": "Multi-variant kit on a stronger model",
+      "purpose": "",
+      "alt": "Multi-variant kit on a stronger model",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-kit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-cliche.svg",
+      "subject": "AI-cliche rewriting",
+      "purpose": "",
+      "alt": "AI-cliche rewriting",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-cliche",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-export.svg",
+      "subject": "Clean DOCX/PDF download",
+      "purpose": "",
+      "alt": "Clean DOCX/PDF download",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-buyer.svg",
+      "subject": "Best for",
+      "purpose": "",
+      "alt": "Best for",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-buyer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#ECF1E8;--surface:#FFFFFF;--surface-alt:#F6F8F3;--text:#13201B;--accent:#0E3B2C;--on-accent:#FFFFFF;--secondary:#F0B03C;--field:#0E3B2C;--marker:#F0B03C;--muted:#42574B;--line:#B9C7BD;--field-edge:#567263;--button-edge:#8A5E00;--radius:10px;--radius-sm:6px;--font-heading:'Spectral',Georgia,'Times New Roman',serif;--font-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}\nhtml{color-scheme:light}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}\nh1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.015em}\n.ss-header{background:var(--background)}\n.ss-header a{color:var(--text);text-decoration:none}\n.ss-header a:hover{text-decoration:underline;text-underline-offset:3px}\n.ss-header a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}\n.ss-menu{display:none}\n.ss-hero{background:var(--field);color:#F6F8F3}\n.ss-hero h1{color:#F6F8F3;font-family:var(--font-heading);font-size:clamp(1.75rem,2.2vw,2.25rem)}\n.ss-hero .ss-hero-tool{max-width:1200px;width:100%}\n.ss-hero-intro{color:#F6F8F3;font-size:17px}\n.ss-tool{background:var(--surface);border-radius:var(--radius)}\n.ss-tool-body{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}\n.ss-tool-part{flex:1 1 380px;min-width:0;max-width:100%}\n.ss-field-label{font-size:14px;font-weight:600;color:var(--text)}\n.ss-field-control,textarea,select,input[type=text],input[type=email]{background:#fff;border:2px solid var(--field-edge);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font-body);font-size:17px;min-height:48px;padding:12px 14px}\ntextarea{min-height:132px;line-height:1.5;resize:vertical}\ntextarea:hover,input:hover,select:hover{border-color:var(--accent)}\ntextarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}\n.ss-field.is-invalid .ss-field-control textarea,.ss-field.is-invalid .ss-field-control input{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}\n.ss-alert{background:#F6E3C2;color:var(--text);font-size:14px;font-weight:600;border-radius:8px;padding:10px 12px}\n.ss-primary{background:var(--marker);color:var(--text);border:2px solid var(--button-edge);border-radius:8px;min-height:48px;padding:0 22px;font-family:var(--font-body);font-weight:700;font-size:17px;cursor:pointer;transition:background-color .15s ease,transform .1s ease}\n.ss-primary:hover{background:#FFC65C}\n.ss-primary:active{background:#D9971F;transform:translateY(2px)}\n.ss-primary[aria-disabled=true],.ss-primary:disabled{background:#C99A3F;color:#1B1B14;opacity:.7;cursor:default}\n.ss-hero .ss-primary:focus-visible{outline:3px solid #F6F8F3;outline-offset:3px}\n.ss-section .ss-primary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.ss-secondary{background:#fff;color:var(--text);border:2px solid var(--text);border-radius:8px;min-height:44px;padding:0 18px;font-weight:600;font-family:var(--font-body);font-size:17px;cursor:pointer;transition:background-color .15s ease,transform .1s ease}\n.ss-secondary:hover{background:#EAF1EA}\n.ss-secondary:active{background:#D3E2D6;transform:translateY(2px)}\n.ss-secondary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}\n.ss-tool-more summary{font-size:14px;font-weight:600;color:var(--text);cursor:pointer;padding:10px 0}\n.ss-tool-more summary:hover{text-decoration:underline;text-underline-offset:3px}\n.ss-tool-more summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--field-edge);background:#fff;color:var(--text);font-weight:600;font-family:var(--font-body);font-size:17px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}\n.chip:hover{background:#EAF1EA;border-color:var(--accent)}\n.chip:active{background:#D3E2D6;border-color:var(--accent)}\n.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}\n.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.proof-sheet{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:22px}\n.proof-head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}\n.proof-score{font-family:var(--font-heading);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}\n.proof-meta{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}\n.proof-scorebar{height:8px;border-radius:4px;background:#E4EAE4;overflow:hidden}\n.proof-scorebar>i{display:block;height:100%;background:var(--marker)}\n.proof-para{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 0}\n.proof-para p{flex:1 1 240px;min-width:0;margin:0}\n.proof-note{flex:0 1 150px;font-size:14px;line-height:1.4;color:#15533D;font-weight:600}\n.proof-strike{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--marker)}\n.pill{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;background:#E7EFE9;color:var(--text)}\n.pill.is-covered{background:#D9EBDD}\n.pill.is-missing{background:#F6E3C2}\n.progress{height:8px;border-radius:4px;background:#E4EAE4;overflow:hidden}\n.progress>i{display:block;height:100%;background:var(--accent)}\n.ss-status-strip{background:var(--field);color:#8FBBA6;font-size:14px}\n.ss-section{background:var(--background)}\n.ss-card{background:var(--surface);border-radius:var(--radius);padding:20px}\n.ss-card h3{font-size:18px;margin:0 0 6px}\n.ss-card p{margin:0;color:var(--text)}\ntable{font-variant-numeric:tabular-nums}\nth{background:#E9EFE9;font-weight:700;text-align:left}\ntd,th{padding:10px 12px}\na{color:#15533D;text-underline-offset:3px}\na:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}\n.plan-card{background:var(--surface);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}\n.plan-card .price{font-family:var(--font-heading);font-size:2.25rem;font-weight:600;font-variant-numeric:tabular-nums}\n.plan-card.is-featured{background:var(--field);color:#F6F8F3}\n.ss-closing{background:var(--field);color:#F6F8F3}\n.ss-footer{background:var(--field);color:#F6F8F3;font-size:14px}\n.ss-footer a{color:#F6F8F3;text-decoration:underline;text-underline-offset:3px}\n.ss-footer a:focus-visible{outline:3px solid var(--marker);outline-offset:3px;border-radius:4px}\n@media (max-width:719px){.ss-nav{display:none}.ss-menu{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--text);border-radius:8px;background:#fff;padding:0 14px;font-weight:600;font-size:17px}.ss-tool-part{flex:1 1 100%}}\n@keyframes sheet-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}\n@keyframes bar-fill{from{width:0}to{width:var(--value,74%)}}\n.ss-tool[data-state=success] .proof-para{animation:sheet-rise .45s cubic-bezier(.2,.7,.2,1) both}\n.ss-tool[data-state=success] .proof-para:nth-child(2){animation-delay:.08s}\n.ss-tool[data-state=success] .proof-para:nth-child(3){animation-delay:.16s}\n.ss-tool[data-state=success] .proof-scorebar>i{animation:bar-fill .6s cubic-bezier(.2,.7,.2,1) both}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "tailored-draft-generator"
+    "executableCapabilityIds": [
+      "tailored-draft-generator"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Cover Letter Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Cover Letter Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Cover Letter Generator Online is an independent site run by its owner and is not affiliated with any job board, employer or tool it names. Free drafts run in your browser on your device; paid cloud generations send your input to our server.",
+  "analyticsTags": {
+    "ga4": "G-JNVMED7DPL",
+    "clarity": "10212ekggc0",
+    "gtm": "GTM-5ZVFGVJ9",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "coverlettergeneratoronline.com"
+    }
   }
-],
-  "footerNote": "Cover Letter Generator Online is an independent site run by its owner and is not affiliated with any job board, employer or tool it names. Free drafts run in your browser on your device; paid cloud generations send your input to our server."
 }

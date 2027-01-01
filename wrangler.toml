@@ -90,7 +90,7 @@ database_name = "coverlettergeneratoronline-production"
 database_id = "c5d96c8a-2ed2-415c-bf48-db246a65b19c"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://coverlettergeneratoronline-com.ltao-litao.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://coverlettergeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 SHIPSITE_PROJECT_ID = "prj_cb701902-e06"
