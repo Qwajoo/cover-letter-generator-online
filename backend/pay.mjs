@@ -1,3 +1,4 @@
+import { tester, previewOrigin } from "./preview.mjs";
 // Payments (Waffo Pancake): /api/pay/plan, /api/pay/status, /api/pay/checkout,
 // /api/pay/return, /api/pay/webhook, /api/pay/portal. Keys and product ids are
 // picked by the environment the Worker runs in ([env.preview] vs
@@ -12,9 +13,9 @@ import { baseHeaders, humanPage, randomId, secureJson } from "./util.mjs";
 // one-time credit packs, prices in decimal dollars, credits never expire, one
 // credit = one cloud generation. Exactly three packs: 25 / 50 / 100 credits.
 export const PACKS = [
-  { id: "25", name: "25 Credits", price: 4.99, credits: 25, productVar: "WAFFO_PRODUCT_PACK_25" },
-  { id: "50", name: "50 Credits", price: 6.99, credits: 50, productVar: "WAFFO_PRODUCT_PACK_50" },
-  { id: "100", name: "100 Credits", price: 10.99, credits: 100, productVar: "WAFFO_PRODUCT_PACK_100" },
+  { id: "pack-25", name: "25 Credits", price: 4.99, credits: 25, productVar: "WAFFO_PRODUCT_PACK_25" },
+  { id: "pack-50", name: "50 Credits", price: 6.99, credits: 50, productVar: "WAFFO_PRODUCT_PACK_50" },
+  { id: "pack-100", name: "100 Credits", price: 10.99, credits: 100, productVar: "WAFFO_PRODUCT_PACK_100" },
 ];
 
 function paymentMode(env) {
@@ -65,14 +66,16 @@ async function balanceForUser(env, userId) {
   }
 }
 
-export function handlePayStatus(request, env) {
+export async function handlePayStatus(request, env) {
   const mode = paymentMode(env);
   const client = waffoClient(env);
+  const authorized = await tester(request, env);
   return secureJson(env, {
+    authorized,
     provider: "waffo",
     keysBound: Boolean(client),
     mode: client ? mode : "setup",
-    ready: Boolean(client) && PACKS.every((pack) => env[pack.productVar]),
+    ready: authorized && Boolean(client && env.SHIPSITE_PROJECT_ID && env.WAFFO_STORE_ID) && PACKS.every((pack) => env[pack.productVar]),
     project: String(env.SHIPSITE_PROJECT_ID || "") || null,
     products: Object.fromEntries(PACKS.map((pack) => [pack.id, env[pack.productVar] || null])),
   });
@@ -97,7 +100,7 @@ export async function handlePayCheckout(request, env) {
   }
   const client = waffoClient(env);
   const productId = env[pack.productVar];
-  if (!client || !productId) {
+  if (!await tester(request, env) || !client || !productId || !env.WAFFO_STORE_ID || !env.SHIPSITE_PROJECT_ID || !PACKS.every(p => env[p.productVar])) {
     return humanPage(env, {
       title: "Checkout not connected — Cover Letter Generator Online",
       heading: "Checkout is not connected yet",
@@ -117,7 +120,7 @@ export async function handlePayCheckout(request, env) {
       linkLabel: "Back to pricing",
     });
   }
-  const merchantRef = randomId("wfo_", 10);
+  const merchantRef = randomId("wfo_", 20);
   const createdAt = new Date().toISOString();
   try {
     await env.DB
@@ -134,7 +137,7 @@ export async function handlePayCheckout(request, env) {
         "USD",
         String(env.WAFFO_STORE_ID || "") || null,
         paymentMode(env),
-        JSON.stringify({ tier: pack.id, product_id: productId, project: String(env.SHIPSITE_PROJECT_ID || ""), credits: pack.credits }),
+        JSON.stringify({ period: "once", tier: pack.id, product_id: productId, project: String(env.SHIPSITE_PROJECT_ID || ""), credits: pack.credits }),
         createdAt
       )
       .run();
@@ -153,7 +156,7 @@ export async function handlePayCheckout(request, env) {
     session = await client.checkout.anonymous.create({
       productId,
       currency: "USD",
-      successUrl: url.origin + "/api/pay/return?ref=" + merchantRef,
+      successUrl: previewOrigin(request) + "/api/pay/return?ref=" + merchantRef,
       metadata: {
         shipsite_project_id: String(env.SHIPSITE_PROJECT_ID || ""),
         shipsite_tier_id: pack.id,
@@ -171,7 +174,7 @@ export async function handlePayCheckout(request, env) {
       linkLabel: "Back to pricing",
     });
   }
-  if (!session || !session.checkoutUrl) {
+  if (!session?.sessionId || !session.checkoutUrl) {
     console.error("waffo_checkout_no_url");
     return humanPage(env, {
       title: "Checkout could not start — Cover Letter Generator Online",
@@ -181,6 +184,9 @@ export async function handlePayCheckout(request, env) {
       linkLabel: "Back to pricing",
     });
   }
+  const bound = await env.DB.prepare("UPDATE orders SET metadata = json_set(metadata, '$.session', ?) WHERE provider_ref = ? AND status = 'pending' AND json_extract(metadata, '$.session') IS NULL")
+    .bind(session.sessionId, merchantRef).run();
+  if (bound.meta?.changes !== 1) return returnRedirect(env, "unknown");
   const headers = { Location: session.checkoutUrl, "Cache-Control": "no-store", ...baseHeaders(env) };
   if (account.setCookie) headers["Set-Cookie"] = account.setCookie;
   return new Response(null, { status: 302, headers });

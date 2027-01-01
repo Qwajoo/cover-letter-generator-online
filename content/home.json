@@ -71,11 +71,11 @@
         },
         {
           "title": "A career change example",
-          "body": "Run with different input, the same generator serves a career change cover letter. Resume: five years teaching high-school maths, evening coursework in Python and SQL, two volunteer data projects. Posting: junior data analyst, asking for SQL and \"experience presenting findings\". The draft led with the teaching win — raised class average 14 points by restructuring homework — as the presenting-findings evidence, and answered SQL through the coursework line, because the job description match ranks stated requirements above job titles."
+          "body": "In this career change example, the cover letter generator uses teaching experience to answer a junior data analyst posting. Resume: five years teaching high-school maths, evening coursework in Python and SQL, two volunteer data projects. Posting: junior data analyst, asking for SQL and \"experience presenting findings\". The draft led with the teaching win — raised class average 14 points by restructuring homework — as evidence for the presenting-findings requirement. It addressed SQL separately through the coursework line, rather than implying the applicant had used SQL on the job. The job description match ranks stated requirements above job titles."
         },
         {
           "title": "An internship example",
-          "body": "For an internship cover letter, the resume has no job history to lean on, so the draft builds around demonstrable learning: coursework with grades, a semester project, part-time work with numbers. In a second run, a final-year student's posting asked for \"attention to detail and Excel skills\"; the draft answered both from a retail stock-count job and a statistics course, and the human voice score rose from 61 to 78 after the cliché rewrites."
+          "body": "For an internship cover letter, a resume may have little relevant job history to lean on. The draft can build around coursework with grades, a semester project, or part-time work with numbers. In a second run, the posting asked a final-year student for \"attention to detail and Excel skills\". The cover letter generator drew on a retail stock-count job and a statistics course to address both requirements. After the cliché rewrites, the Human-Voice score rose from 61 to 78."
         },
         {
           "title": "Reading the DOCX export",

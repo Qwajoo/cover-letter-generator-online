@@ -15,10 +15,10 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // its checkout. Funnel tag data-shipsite-offer, tier id data-product.
 const ENTRY_OFFER: PaywallOffer = {
   id: "home-kit",
-  tierId: "25",
+  tierId: "pack-25",
   button: "Get 25 Credits — $4.99",
   terms: "One-time · credits never expire",
-  href: "/api/pay/checkout?plan=25",
+  href: "/api/pay/checkout?plan=pack-25",
 };
 
 const findSection = (sections: PageSection[], id: string) =>
@@ -67,7 +67,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {tool ? <Section title={tool.title} lead={rich(tool.body)} /> : null}
 
         {how ? (
-          <Section title={how.title} lead={rich(how.body)}>
+          <Section id={how.id} title={how.title} lead={rich(how.body)}>
             <Points
               ordered
               items={(how.steps ?? []).map((step) => ({ title: step.title, text: rich(step.body) }))}
@@ -76,7 +76,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {examples ? (
-          <Section title={examples.title} lead={rich(examples.body)}>
+          <Section id={examples.id} title={examples.title} lead={rich(examples.body)}>
             <div className="split-rail">
               <Cards>
                 {exampleCards.map((item) => (
@@ -97,7 +97,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {freePaid ? (
-          <Section title={freePaid.title} lead={rich(freePaid.body)}>
+          <Section id={freePaid.id} title={freePaid.title} lead={rich(freePaid.body)}>
             {freePaid.table ? (
               <>
                 <div className="ss-scroll">
@@ -125,11 +125,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                     </tbody>
                   </table>
                 </div>
-                {freePaid.table.lastCheckedAt ? (
-                  <p className="table-checked">
-                    {t.checkedLabel} {freePaid.table.lastCheckedAt}
-                  </p>
-                ) : null}
               </>
             ) : null}
             <Cards>
@@ -144,7 +139,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {limits ? (
-          <Section title={limits.title} lead={rich(limits.body)}>
+          <Section id={limits.id} title={limits.title} lead={rich(limits.body)}>
             <Points
               items={(limits.items ?? []).map((item) => ({ title: item.title, text: rich(item.body) }))}
             />
@@ -152,7 +147,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {faqSection && content.faq ? (
-          <Section title={faqSection.title} lead={rich(faqSection.body)}>
+          <Section id={faqSection.id} title={faqSection.title} lead={rich(faqSection.body)}>
             <Faq
               items={(content.faq ?? []).map((entry) => ({
                 question: entry.question,
@@ -163,7 +158,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {closing ? (
-          <Closing
+          <Closing id={closing.id}
             title={closing.title}
             line={rich(closing.body)}
             action={

@@ -22,4 +22,5 @@ _(none yet)_
 - 2026-12-31 · Paid cloud generation and production checkout stay in their not-connected states until the owner adds keys: LLM_API_KEY (Gemini key; /api/generate/cloud answers 503 api_key_missing) and live PAYMENT_MERCHANT_ID/PAYMENT_P — why: check_site_setup ownerNotAdded lists LLM_API_KEY and live PAYMENT_*; Waffo product create rejected numeric amounts (decimal dollar strings required). (from run_4bbf7586-e50)
 
 ## Lessons
-_(none yet)_
+- 2027-01-01 · Use the primary phrase in worked examples where it clarifies what the tool did; keep the phrase share at 1–3% of visible body prose without repeating it within a sentence. — why: QA sent it back on / (from copy agent)
+- 2027-01-01 · Keep the full input, output and verification details when revising examples so keyword edits don’t shorten the page below its body-copy minimum. — why: QA sent it back on / (from copy agent)

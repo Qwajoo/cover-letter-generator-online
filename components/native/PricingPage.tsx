@@ -12,7 +12,7 @@ import { paragraphsOf, rich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 /** Item index → tier id; the three packs are fixed by the selling contract. */
-const PLAN_IDS = ["free", "25", "50", "100"];
+const PLAN_IDS = ["free", "pack-25", "pack-50", "pack-100"];
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
