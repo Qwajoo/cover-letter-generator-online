@@ -47,7 +47,7 @@ export function SiteHeader({
 
 export function SiteFooter({ config = siteConfig }: { config?: SiteConfig } = {}) {
   return (
-    <Footer smallprint={<span>{config.footerNote}</span>}>
+    <Footer smallprint={<span>© {config.brandName}. {config.footerNote}</span>}>
       {(config.footerGroups ?? []).map((group) => (
         <div key={group.title}>
           <strong>{group.title}</strong>

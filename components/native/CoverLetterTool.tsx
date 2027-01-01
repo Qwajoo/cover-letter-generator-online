@@ -20,40 +20,13 @@ import {
 } from "@/lib/draft-engine";
 import type { UiStrings } from "@/lib/ui-strings";
 import { PrimaryAction } from "@/components/Layout";
-import { LimitCard, OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 type Tone = GenerateInput["tone"];
 type ClicheLike = { phrase: string } | string;
 const phraseOf = (hit: ClicheLike) => (typeof hit === "string" ? hit : hit.phrase);
 
-const FREE_DAILY = 3;
-const QUOTA_KEY = "clgo.free-drafts";
 const PARA_COUNT = 4;
-
-const todayKey = () => new Date().toISOString().slice(0, 10);
-
-type Quota = { day: string; used: number };
-
-function readQuota(): Quota {
-  try {
-    const raw = window.localStorage.getItem(QUOTA_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Quota;
-      if (parsed && parsed.day === todayKey() && typeof parsed.used === "number") return parsed;
-    }
-  } catch {
-    /* a blocked or full store just means no metering */
-  }
-  return { day: todayKey(), used: 0 };
-}
-
-function writeQuota(quota: Quota) {
-  try {
-    window.localStorage.setItem(QUOTA_KEY, JSON.stringify(quota));
-  } catch {
-    /* ignore */
-  }
-}
 
 const fill = (template: string, vars: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ""));
@@ -185,12 +158,9 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
   const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
   const [progress, setProgress] = useState(0);
   const [workingCount, setWorkingCount] = useState(0);
-  const [used, setUsed] = useState(0);
-  const [limitOpen, setLimitOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    setUsed(readQuota().used);
     return () => {
       if (timerRef.current) window.clearInterval(timerRef.current);
     };
@@ -254,8 +224,8 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
   }, []);
 
   const run = useCallback(() => {
-    setLimitOpen(false);
-    if (!job.trim()) {
+    if (phase === "working") return;
+    if (jobWords < 30) {
       setErrorCode("missing_job");
       setPhase("error");
       return;
@@ -263,11 +233,6 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
     if (!resume.trim()) {
       setErrorCode("missing_resume");
       setPhase("error");
-      return;
-    }
-    const quota = readQuota();
-    if (quota.used >= FREE_DAILY) {
-      setLimitOpen(true);
       return;
     }
     const input: GenerateInput = {
@@ -298,12 +263,9 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
         setEditing(false);
         setCopied("idle");
         setPhase("result");
-        const next = { day: todayKey(), used: readQuota().used + 1 };
-        writeQuota(next);
-        setUsed(next.used);
       }
     }, 60);
-  }, [resume, job, tone, name, company, role]);
+  }, [resume, job, tone, name, company, role, phase, jobWords]);
 
   useEffect(() => {
     if (phase !== "error") return;
@@ -410,8 +372,8 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           </span>
         </label>
         <textarea
-          id="resume"
-          name="resume"
+          data-tool-input="resume-text" id="resume"
+          name="resume" maxLength={15000}
           value={resume}
           onChange={(event) => setResume(event.target.value)}
           placeholder={strings.resumePlaceholder}
@@ -427,7 +389,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           </span>
         </label>
         <textarea
-          id="job"
+          data-tool-input="job-description" id="job"
           name="job"
           value={job}
           onChange={(event) => setJob(event.target.value)}
@@ -437,15 +399,12 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
         />
       </div>
       <div className="ss-action-row">
-        <PrimaryAction type="button" onClick={run} aria-haspopup="false">
+        <PrimaryAction type="button" onClick={run} data-tool-run="" aria-disabled={phase === "working" || !resume.trim() || jobWords < 30 || undefined}>
           <span className="btn-label-rest">{strings.generate}</span>
           <span className="btn-label-working">{strings.generateWorking}</span>
         </PrimaryAction>
         <p className="proof-meta">{strings.freeNote}</p>
       </div>
-      {used > 0 && used < FREE_DAILY ? (
-        <p className="clgo-quota">{fill(strings.draftsLeft, { n: FREE_DAILY - used })}</p>
-      ) : null}
     </>
   );
 
@@ -492,7 +451,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           {strings.companyLabel}
         </label>
         <input
-          id="company"
+          data-tool-input="company" id="company"
           name="company"
           type="text"
           value={company}
@@ -506,7 +465,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           {strings.roleLabel}
         </label>
         <input
-          id="role"
+          data-tool-input="role" id="role"
           name="role"
           type="text"
           value={role}
@@ -519,7 +478,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
   );
 
   const idlePane = (
-    <div className="proof-sheet proof-empty">
+    <div className="proof-sheet proof-empty" data-shipsite-sample="">
       <div className="proof-head">
         <span className="sample-flag">{strings.sampleFlag}</span>
         <span className="proof-meta">{strings.idleMeta}</span>
@@ -533,11 +492,12 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
         partial: sample.partial,
         missing: sample.missing,
       })}
+      <details><summary>{strings.sampleFlag} · {strings.resumeLabel} + {strings.jobLabel}</summary><p>{SAMPLE_INPUT.resume}</p><p>{SAMPLE_INPUT.job}</p></details>
       {renderParas(sample.paragraphs, samplePhrases)}
       <div className="copy-row">
-        <button type="button" className="ss-secondary" onClick={loadExample}>
+        {!resume && !job && !role && !company && !name && <button type="button" className="ss-secondary" onClick={loadExample}>
           {strings.loadExample}
-        </button>
+        </button>}
         <p className="proof-meta">{strings.idleBody}</p>
       </div>
     </div>
@@ -572,7 +532,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
   );
 
   const errorPane = (
-    <div className="proof-sheet" role="alert">
+    <div className="proof-sheet" data-tool-output="" role="alert">
       <h3>{errorCode === "missing_job" ? strings.errorMissingJob : strings.errorMissingResume}</h3>
       <p className="proof-meta">
         {errorCode === "missing_job" ? strings.jobPlaceholder : strings.resumePlaceholder}
@@ -603,6 +563,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
       </div>
       <p className="proof-meta">{strings.editHint}</p>
       {pillRow(liveCoverage)}
+      <div data-tool-output="">
       {editing ? (
         <>
           <label className="ss-field-label" htmlFor="draft-editor">
@@ -621,7 +582,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
         </>
       ) : (
         renderParas(paragraphs, livePhrases)
-      )}
+      )}</div>
       <div className="copy-row">
         <button type="button" className="ss-secondary" onClick={copyDraft}>
           {copied === "done" ? strings.copied : strings.copyDraft}
@@ -667,7 +628,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
     <>
       <section
         className="ss-tool"
-        data-operation="tailored-draft-generator"
+        data-operation="tailored-cover-letter-draft" data-tool-id="tailored-cover-letter-draft"
         data-state={dataState}
         aria-label={strings.resultRegionLabel}
       >
@@ -687,28 +648,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           </div>
         </div>
       </section>
-      {limitOpen && salesOpen ? (
-        <LimitCard
-          offer={offer}
-          title={strings.limitTitle}
-          limit={{ free: FREE_DAILY, paid: 25, unit: strings.draftsUnit }}
-          freeLabel={strings.limitFreeLabel}
-          paidLabel={strings.limitPaidLabel}
-          workaround={strings.draftsOutNote}
-          formatValue={(value: number) => `${value} ${strings.draftsUnit}`}
-          lang={lang}
-        />
-      ) : null}
-      {limitOpen && salesOpen === false ? (
-        <aside className="pay-closed">
-          <h2 className="pay-closed-title">{strings.limitTitle}</h2>
-          <p>
-            {strings.limitClosedText}{" "}
-            <a href="/pricing/">{strings.packPricesLink}</a>
-          </p>
-        </aside>
-      ) : null}
-      {phase === "result" && !limitOpen && salesOpen ? (
+      {phase === "result" && salesOpen ? (
         <OfferCard
           moment="result"
           offer={offer}
@@ -717,7 +657,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           workaround={strings.kitBody}
         />
       ) : null}
-      {phase === "result" && !limitOpen && salesOpen === false ? (
+      {phase === "result" && salesOpen === false ? (
         <aside className="pay-closed">
           <p>
             {strings.kitClosedText}{" "}

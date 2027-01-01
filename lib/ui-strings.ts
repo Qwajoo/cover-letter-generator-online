@@ -113,9 +113,9 @@ const EN: UiStrings = {
   menuClose: "Close menu",
 
   resumeLabel: "Resume text",
-  resumePlaceholder: "Paste your resume — job titles, dates, skills, numbers",
+  resumePlaceholder: "Paste your resume — roles, dates and measured results (up to 15,000 characters)",
   jobLabel: "Job description",
-  jobPlaceholder: "Paste the full job posting, requirements included",
+  jobPlaceholder: "Paste the full posting, including duties and requirements (at least 30 words)",
   wordsSuffix: "words",
   moreOptions: "More options",
   toneLabel: "Tone",
@@ -131,7 +131,7 @@ const EN: UiStrings = {
 
   generate: "Generate my tailored draft",
   generateWorking: "Writing your draft…",
-  freeNote: "Free · no sign-up · 3 drafts a day",
+  freeNote: "Free · no sign-up · runs in your browser",
   draftsLeft: "{n} free drafts left today",
   draftsOutNote:
     "That's today's three free drafts on this device — they reset tomorrow. Cloud-written kits come from the credit packs.",
@@ -190,7 +190,7 @@ const EN: UiStrings = {
   chipUndo: "Undo",
   chipResetEdits: "Reset edits",
 
-  errorMissingJob: "Paste the job description — the full posting, requirements included.",
+  errorMissingJob: "Paste more of the job description (at least 30 words).",
   errorMissingResume: "Paste your resume — plain text is fine.",
 
   kitHeading: "Want the cloud-written kit?",
