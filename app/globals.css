@@ -167,3 +167,12 @@
   border: 2px solid var(--clgo-line); background: var(--surface);
 }
 .plan-card .plan-action .plan-cta-free:hover { background: #eef3ee; }
+
+/* Rich paragraphs render as block spans so approved copy can sit inside a
+   <p> wrapper without a <p>-in-<p> hydration error. */
+.rich-p { display: block; margin: 0 0 0.9em; }
+.rich-p:last-child { margin-bottom: 0; }
+
+/* Field labels never run into their live counters. */
+.ss-field-label { display: flex; align-items: baseline; gap: 10px; }
+.ss-field-label .ss-field-label-meta { margin-left: auto; white-space: nowrap; }
