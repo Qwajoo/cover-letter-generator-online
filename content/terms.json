@@ -1,0 +1,77 @@
+{
+  "title": "Terms of Service — Cover Letter Generator Online",
+  "description": "Terms for using Cover Letter Generator Online: acceptable use, liability limits, termination and our independence from the hiring platforms we name.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover the free browser draft and the paid credit packs. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Report misuse",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool for your own genuine applications. Do not use it to:",
+      "items": [
+        {
+          "title": "Break the law or infringe",
+          "body": "No unlawful content, and no material you lack the rights to paste, including resumes and postings that are not yours to use."
+        },
+        {
+          "title": "Abuse the service",
+          "body": "No attempts to overload, break into or extract data from the site, its server or its payment flow."
+        },
+        {
+          "title": "Exploit minors",
+          "body": "No content that sexualizes or endangers children or minors in any way."
+        },
+        {
+          "title": "Promote violence or self-harm",
+          "body": "No content that glorifies violence, terrorism or self-harm."
+        },
+        {
+          "title": "Harass",
+          "body": "No hateful, harassing or illegally explicit content in the text you paste or the letters you generate."
+        },
+        {
+          "title": "Impersonate or deceive",
+          "body": "No misrepresenting identity, credentials or employers, and no deepfakes. The letters describe your real experience, written by you."
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting and enforcement",
+      "body": "Report misuse through the [contact form](/contact/) with what you saw and where. We review reports within five business days. Enforcement runs a ladder: a warning or content removal first, suspension of credits for repeat cases, and termination of access for serious or continued breaches. Where the law requires it, we cooperate with law-enforcement requests."
+    },
+    {
+      "id": "liability",
+      "title": "Warranty and liability",
+      "body": "The service is provided as it is. Drafts are starting points written by software. How the writing works: the free on-page draft is assembled by a fixed rule-based engine that runs entirely in your browser — no AI model is called and your resume text never leaves your device. A paid credit step sends your resume text and the job posting to a large language model on our server — Google's Gemini family (gemini-2.5-pro) — which returns the structured draft; if we change the model or provider, this page will say so. Check every letter before you send it, and make sure its claims about you are true. To the fullest extent the law allows, the site is not liable for indirect or consequential loss arising from a draft, an export or a missed application."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time; email hello@coverlettergeneratoronline.com to ask for your account data to be deleted. We can suspend or end access for a breach of these terms, as the enforcement section describes. Unused credits bought before a termination you caused are not refunded; see the [refund policy](/refund/) for refunds you request."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is independent and not affiliated with, endorsed by or sponsored by any hiring platform or brand it names."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cover Letter Generator Online",
+      "url": "https://coverlettergeneratoronline.com/"
+    },
+    "url": "https://coverlettergeneratoronline.com/terms/"
+  }
+}

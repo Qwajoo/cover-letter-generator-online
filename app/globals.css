@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * Cover Letter Generator Online — the site's own stylesheet.
+ * app/frame.css (platform) owns the geometry: widths, the page's lines,
+ * spacing, type scale, control sizes and the ss-* structure classes.
+ * components/native/recipe-styles.ts owns the look: palette, Spectral +
+ * Manrope, buttons, chips, pills, the proof sheet, plans and the closing.
+ * This file carries only what neither defines: the tool's working state,
+ * the result pane's extras, the sample flag, the status strip's inner row
+ * and a few focus details.
+ */
+
+:root {
+  --clgo-ink: #13201b;
+  --clgo-muted: #42574b;
+  --clgo-line: #b9c7bd;
+  --clgo-marker: #f0b03c;
+}
+
+/* --- the Generate button's working state: labels swap, the press reads busy --- */
+.btn-label-working { display: none; }
+.ss-tool[data-state="working"] .btn-label-rest { display: none; }
+.ss-tool[data-state="working"] .btn-label-working { display: inline; }
+.ss-tool[data-state="working"] .ss-primary { opacity: 0.85; cursor: progress; }
+
+/* --- result pane extras (recipe colours them; the rhythm is the comp's) --- */
+.proof-head { margin-bottom: 8px; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.proof-empty { padding: 10px 0 4px; }
+.proof-empty h3 { font-size: 1rem; margin: 0 0 6px; }
+.proof-empty p { margin: 0 0 12px; font-size: 0.9375rem; color: var(--clgo-muted); }
+.proof-skel { margin-top: 14px; display: grid; gap: 10px; }
+.proof-skel i {
+  display: block; height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, #e4ebe2 25%, #f1f5ee 50%, #e4ebe2 75%);
+  background-size: 200% 100%;
+  animation: clgo-shimmer 1.2s linear infinite;
+}
+.proof-skel i:nth-child(2) { width: 92%; }
+.proof-skel i:nth-child(3) { width: 97%; }
+.proof-skel i:nth-child(4) { width: 88%; }
+.proof-skel i:nth-child(5) { width: 60%; }
+@keyframes clgo-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* --- the action row: the one primary button, the free note, the live quota reading --- */
+.ss-action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
+.ss-action-row .proof-meta { margin: 0; }
+.clgo-quota { font-size: 0.8125rem; color: var(--clgo-muted); margin: 6px 0 0; }
+
+/* --- chips: tone and the rewrite chips sit in one wrapping row --- */
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* --- the sample flag on a pre-rendered example --- */
+.sample-flag {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 24px;
+  padding: 2px 10px; border-radius: 999px;
+  background: #f6e7c6; border: 1px solid #e3c88f; color: var(--clgo-ink);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+}
+
+/* --- the status strip's inner row: the comp's one line of facts under the tool --- */
+.ss-status-inner {
+  max-width: 1200px; margin: 0 auto; padding: 12px 24px 20px;
+  display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: center;
+}
+
+/* --- reading pages ride the kit's Sections; keep their tables calm on phones --- */
+.ss-scroll table { min-width: 560px; }
+
+/* --- the skip link keeps a strong ring when it takes focus --- */
+.ss-skip:focus-visible { outline: 3px solid var(--clgo-marker); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-skel i { animation: none; }
+}
+
+/* --- composed bands the pages share: hero CTAs, split rails, plans, docs --- */
+.clgo-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.ss-hero .ss-hero-intro a, .doc-hero-lead a { color: #F6F8F3; text-decoration: underline; text-underline-offset: 3px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 14px 0 22px; }
+.hero-quiet {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px;
+  color: #F6F8F3; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+.hero-quiet:hover { text-decoration-thickness: 2px; }
+.hero-quiet:focus-visible { outline: 3px solid #F6F8F3; outline-offset: 3px; border-radius: 4px; }
+.section-lead { max-width: 70ch; color: var(--clgo-muted); }
+.split-rail { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+.verify-card {
+  background: var(--surface); border: 2px solid var(--clgo-line);
+  border-radius: var(--radius); padding: 20px;
+}
+.verify-card h3 { margin-top: 0; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; align-items: stretch; }
+.plan-card .plan-cta, .plan-card .ss-primary { margin-top: auto; align-self: flex-start; }
+.table-checked { font-size: 0.8125rem; color: var(--clgo-muted); margin: 10px 0 0; }
+.ss-band-alt { background: var(--surface-alt); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.contact-form-panel { max-width: 560px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.contact-status { min-height: 24px; margin: 10px 0 0; font-weight: 600; }
+.contact-status.is-ok { color: #15533D; }
+.contact-status.is-error { color: #8A5E00; }
+
+/* --- reading pages: the shared legal layout --- */
+.doc-hero { background: var(--field); color: #F6F8F3; padding: 40px 0 34px; }
+.doc-hero h1 { color: #F6F8F3; margin: 0 0 10px; font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.doc-eyebrow {
+  font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #8FBBA6; margin: 0 0 8px;
+}
+.doc-hero-lead { max-width: 70ch; color: #D9E6DD; }
+.doc-body { max-width: 780px; margin: 0 auto; padding: 26px 24px 60px; }
+.doc-toc {
+  background: var(--surface); border: 1px solid var(--clgo-line);
+  border-radius: var(--radius); padding: 14px 18px; margin: 0 0 26px; font-size: 15px;
+}
+.doc-toc ol { margin: 6px 0 0; padding-left: 20px; }
+.doc-item {
+  background: var(--surface); border-radius: var(--radius-sm);
+  padding: 14px 16px; margin: 10px 0; border: 1px solid var(--clgo-line);
+}
+.doc-item h3 { margin: 0 0 6px; font-size: 16px; }
+.doc-item p { margin: 0; }
+.doc-final { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.doc-final a.ss-primary, .doc-final a.ss-secondary { display: inline-flex; align-items: center; }
+
+@media (max-width: 719px) {
+  .split-rail, .contact-grid { grid-template-columns: 1fr; }
+  .doc-body { padding: 20px 20px 48px; }
+}
+
+/* --- plans: the closing chip while checkout is closed --- */
+.plan-card .plan-note {
+  margin: auto 0 0; padding-top: 12px;
+  font-size: 0.875rem; font-weight: 600; color: var(--clgo-muted);
+}
+
+/* --- the limit/result moment while the packs are not on sale yet --- */
+.pay-closed {
+  margin: 0 auto; max-width: 760px; padding: 18px 20px;
+  background: #f4f1e8; border: 1px solid var(--clgo-line); border-radius: 12px;
+}
+.pay-closed h2 { margin: 0 0 8px; font-size: 1.125rem; color: var(--clgo-ink); }
+.pay-closed p { margin: 0; color: var(--clgo-muted); }
+.pay-closed a { color: var(--clgo-ink); font-weight: 700; }
+
+/* --- plans: the free card's action, and each paid card's checkout entry
+       point, pending until the store opens --- */
+.plan-card .plan-action { margin: auto 0 0; display: grid; gap: 8px; }
+.plan-card .plan-action .plan-cta {
+  margin: 0; align-self: stretch;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; padding: 12px 18px;
+  border: 2px dashed var(--clgo-marker); border-radius: 12px;
+  background: #fdf6e7; color: var(--clgo-ink);
+  font-weight: 700; font-size: 1rem; text-align: center;
+}
+.plan-card .plan-action .plan-cta:hover { background: #f6e7c6; }
+.plan-card .plan-action .plan-cta:focus-visible {
+  outline: 3px solid var(--clgo-marker); outline-offset: 2px;
+}
+.plan-card .plan-action .plan-cta-free {
+  border: 2px solid var(--clgo-line); background: var(--surface);
+}
+.plan-card .plan-action .plan-cta-free:hover { background: #eef3ee; }
+
+/* Rich paragraphs render as block spans so approved copy can sit inside a
+   <p> wrapper without a <p>-in-<p> hydration error. */
+.rich-p { display: block; margin: 0 0 0.9em; }
+.rich-p:last-child { margin-bottom: 0; }
+
+/* Field labels never run into their live counters. */
+.ss-field-label { display: flex; align-items: baseline; gap: 10px; }
+.ss-field-label .ss-field-label-meta { margin-left: auto; white-space: nowrap; }
