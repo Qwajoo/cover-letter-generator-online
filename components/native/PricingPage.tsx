@@ -1,13 +1,18 @@
 // The pricing page: the packs first (what a credit buys, what it costs,
 // that it is one-time and never expires), then the comparison table, then
-// the answers. Prices are the contract's; checkout stays closed until the
-// store review completes, so the cards carry no buy button yet.
+// the answers. Prices are the contract's; checkout is not open yet, so each
+// paid card's action is its real checkout entry point in its pending state —
+// pressing it reaches that tier's /api/pay/checkout, which answers a
+// plain-language page until the store opens.
 
 import { Cards, Faq, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { paragraphsOf, rich } from "./rich";
 import { uiStringsFor } from "@/lib/ui-strings";
+
+/** Item index → tier id; the three packs are fixed by the selling contract. */
+const PLAN_IDS = ["free", "25", "50", "100"];
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -46,7 +51,27 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                   >
                     <h3>{item.title}</h3>
                     {paragraphsOf(item.body, item.title)}
-                    {itemIndex > 0 ? <p className="plan-note">{t.planSoonChip}</p> : null}
+                    {itemIndex === 0 && content.ctas[0] ? (
+                      <div className="plan-action">
+                        <a className="plan-cta plan-cta-free" href={content.ctas[0].href}>
+                          {content.ctas[0].label}
+                        </a>
+                      </div>
+                    ) : null}
+                    {itemIndex > 0 ? (
+                      <div className="plan-action">
+                        <a
+                          className="plan-cta"
+                          href={`/api/pay/checkout?plan=${PLAN_IDS[itemIndex]}`}
+                          data-shipsite-checkout
+                          data-product={PLAN_IDS[itemIndex]}
+                          rel="nofollow"
+                        >
+                          {t.planBuyLabel}
+                        </a>
+                        <p className="plan-note">{t.planSoonChip}</p>
+                      </div>
+                    ) : null}
                   </article>
                 ))}
               </div>

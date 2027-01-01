@@ -147,3 +147,23 @@
 .pay-closed h2 { margin: 0 0 8px; font-size: 1.125rem; color: var(--clgo-ink); }
 .pay-closed p { margin: 0; color: var(--clgo-muted); }
 .pay-closed a { color: var(--clgo-ink); font-weight: 700; }
+
+/* --- plans: the free card's action, and each paid card's checkout entry
+       point, pending until the store opens --- */
+.plan-card .plan-action { margin: auto 0 0; display: grid; gap: 8px; }
+.plan-card .plan-action .plan-cta {
+  margin: 0; align-self: stretch;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; padding: 12px 18px;
+  border: 2px dashed var(--clgo-marker); border-radius: 12px;
+  background: #fdf6e7; color: var(--clgo-ink);
+  font-weight: 700; font-size: 1rem; text-align: center;
+}
+.plan-card .plan-action .plan-cta:hover { background: #f6e7c6; }
+.plan-card .plan-action .plan-cta:focus-visible {
+  outline: 3px solid var(--clgo-marker); outline-offset: 2px;
+}
+.plan-card .plan-action .plan-cta-free {
+  border: 2px solid var(--clgo-line); background: var(--surface);
+}
+.plan-card .plan-action .plan-cta-free:hover { background: #eef3ee; }

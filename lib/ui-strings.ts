@@ -88,6 +88,7 @@ export type UiStrings = {
   limitClosedText: string;
   kitClosedText: string;
   packPricesLink: string;
+  planBuyLabel: string;
   planSoonChip: string;
   // optional role field, edit/read views, cliché meta, limit card, kit bullets
   roleLabel: string;
@@ -171,6 +172,7 @@ const EN: UiStrings = {
   limitClosedText: "That's the day's three free drafts — they reset tomorrow. The paid packs are not on sale yet; their prices are final on the pricing page.",
   kitClosedText: "Cloud-written kits and clean DOCX/PDF export are sold in one-time packs from $4.99. Buying opens here shortly — the pack prices are final.",
   packPricesLink: "See pack prices",
+  planBuyLabel: "Buy this pack",
   planSoonChip: "Checkout opens here shortly",
   draftsUnit: "drafts",
   kitBullets: [
