@@ -1,25 +1,93 @@
 {
-  "title": "Cookie Policy — Cover Letter Generator Online",
-  "description": "Cookie Policy for Cover Letter Generator Online: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Cover Letter Generator Online. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Cover Letter Generator Online: Cookie Policy",
+  "description": "See how Cover Letter Generator Online uses cookies and browser storage for checkout sessions, local preferences and site operation, and how to clear them.",
+  "h1": "Cookies and Local Storage Policy",
+  "heroText": "Cover Letter Generator Online keeps browser storage simple. We use cookies and local storage only for site operation, security and signed-in checkout sessions, not to build cross-site advertising profiles.",
+  "ctas": [
+    {
+      "label": "Back to the cover letter generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "storage-types",
+      "title": "What is stored in your browser",
+      "body": "A cookie is a small piece of data a site asks your browser to keep and send back on later requests. Local storage stays in your browser until you or the site clears it.",
+      "table": {
+        "caption": "Storage categories used by this site",
+        "columns": [
+          "Category",
+          "Purpose",
+          "When it applies"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Essential session cookies",
+              "Keep a signed-in session secure and attach cloud credit use to the right account",
+              "When you sign in at checkout or use paid credits"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Security and load balancing",
+              "Protect forms and checkout from abuse and keep requests routed reliably",
+              "While pages, checkout or the contact form are in use"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Local browser storage",
+              "Hold small interface preferences or local session state on your device",
+              "While you use the generator in this browser"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Cross-site advertising cookies",
+              "We do not place advertising trackers to follow you across other websites",
+              "Not used"
+            ],
+            "status": "working"
+          }
+        ]
+      }
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "free-draft-storage",
+      "title": "Free drafts and storage",
+      "body": "The free drafting lane processes your pasted resume and job-description text in your browser without uploading that input. That local processing is separate from the session cookies used when a buyer signs in to spend cloud credits. See the [Privacy Policy](/privacy/) for the difference between on-device and cloud generation."
+    },
+    {
+      "id": "manage-storage",
+      "title": "Clear or block cookies",
+      "body": "You can clear cookies and local site data in your browser's privacy settings, or block cookies for this site.",
+      "steps": [
+        {
+          "title": "Clear site data",
+          "body": "Open your browser's site settings for coverlettergeneratoronline.com and choose to clear cookies and stored data. Doing this signs you out of an active session."
+        },
+        {
+          "title": "Block cookies",
+          "body": "Blocking all cookies can prevent checkout or credit balance features from recognizing your sign-in, while the free on-device tool can still be used without an account."
+        }
+      ]
+    },
+    {
+      "id": "cookie-questions",
+      "title": "Questions about browser data",
+      "body": "Send storage or privacy questions through the form on our [Contact page](/contact/). Please say which browser and device you used, without including private account passwords."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-31"
+    "name": "Cookie and Local Storage Policy — Cover Letter Generator Online",
+    "url": "https://coverlettergeneratoronline.com/cookies/"
   }
 }

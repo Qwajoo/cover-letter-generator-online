@@ -1,20 +1,13 @@
 {
   "available": [
-    "/images/entities/free-draft.svg",
-    "/images/entities/score-both.svg",
-    "/images/entities/kit-paid.svg",
-    "/images/entities/annotations.svg",
-    "/images/entities/export.svg",
-    "/images/entities/pack-25.svg",
-    "/images/entities/pack-50.svg",
-    "/images/entities/pack-100.svg",
-    "/images/entities/pricing-prices.svg",
-    "/images/entities/pricing-credits.svg",
-    "/images/entities/pricing-per-letter.svg",
-    "/images/entities/pricing-kit.svg",
-    "/images/entities/pricing-cliche.svg",
-    "/images/entities/pricing-export.svg",
-    "/images/entities/pricing-buyer.svg"
+    "/images/entities/where-generation-runs.svg",
+    "/images/entities/draft-style-and-job-description-match.svg",
+    "/images/entities/variants-and-formats.svg",
+    "/images/entities/sign-in-and-expiry.svg",
+    "/images/entities/essential-session-cookies.svg",
+    "/images/entities/security-and-load-balancing.svg",
+    "/images/entities/local-browser-storage.svg",
+    "/images/entities/cross-site-advertising-cookies.svg"
   ],
   "missing": []
 }

@@ -1,11 +1,11 @@
 {
   "name": "Cover Letter Generator Online",
   "short_name": "Cover Letter Generator O",
-  "description": "Paste your resume and the job description, get a human-sounding tailored cover letter free, no login. Cliche list, Human-Voice score, clean DOCX/PDF export.",
+  "description": "Paste your resume and job description for a free cover letter draft in your browser, with a Human-Voice score and cliche list. No sign-up needed.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ecf1e8",
-  "theme_color": "#ecf1e8",
+  "background_color": "#eef2ee",
+  "theme_color": "#eef2ee",
   "icons": [
     {
       "src": "/favicon.svg",

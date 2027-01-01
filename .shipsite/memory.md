@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2027-01-01 · Binding pricing/site facts for Cover Letter Generator Online: Free on-device drafts have no sign-in and no daily count; packs are 25 credits $4.99 once and 100 credits $9.99 once (no 50-credit pack, no subscription, clou — why: Site Facts and PRD pricing contract override older memory entries citing 3 drafts/day and $6.99/$10.99 packs; render_draft measured stacked panes and 453px phone header overflow. (from run_56fb3440-4db-design)
 - 2027-01-01 · Pricing contract monetization/1.3 (frozen) governs all selling surfaces: Free $0; 25 Credits $4.99; 50 Credits $6.99; 100 Credits $10.99 — one-time, credits never expire. The owner's later chat named Starter $9.9/10 and  — why: Build check refused the Starter/Pro packs (pricing_off_contract); check_site_setup showed the live PAYMENT keys unadded and the Waffo store pending review, so QA's "no checkout control without live keys" rule applies. (from run_4bbf7586-e50)
 - 2026-12-31 · Free tier = 3 device-side drafts a day (localStorage count, no server), quota line visible under the Generate CTA; cloud generations are credit-metered. home.json claims of "no daily count"/"without a quota"/"as many dra — why: pricing.md:37,48,87 ("Free $0 | 3 drafts/day, on-device", free_drafts_per_day 3), design-direction.md:157 (statusStrip "3 drafts a day, nothing uploaded"), backend-contract.md /api/pay/plan free.drafts_per_day=3, teardown-matrix "quota line under the CTA". App (from run_4bbf7586-e50)
 

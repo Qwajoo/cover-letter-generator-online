@@ -1,77 +1,119 @@
 {
-  "title": "Terms of Service — Cover Letter Generator Online",
-  "description": "Terms for using Cover Letter Generator Online: acceptable use, liability limits, termination and our independence from the hiring platforms we name.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover the free browser draft and the paid credit packs. By using the site you accept them.",
+  "title": "Cover Letter Generator Online: Terms of Service",
+  "description": "Read the Cover Letter Generator Online Terms of Service covering credit packs, acceptable use, abuse reporting, refunds and your responsibilities.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Cover Letter Generator Online, an independent site run by its owner and not affiliated with employers, job boards or third-party model providers. By using the free generator or buying cloud credits, you agree to these terms.",
   "ctas": [
     {
-      "label": "Report misuse",
-      "href": "/contact/",
+      "label": "Back to the cover letter generator",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the tool for your own genuine applications. Do not use it to:",
+      "id": "service",
+      "title": "What the service provides",
+      "body": "Cover Letter Generator Online provides a free browser-based drafting tool and optional one-time cloud credit packs. Cloud drafts use a hosted language model through the site's backend to tailor text from the resume and job description you supply.",
       "items": [
         {
-          "title": "Break the law or infringe",
-          "body": "No unlawful content, and no material you lack the rights to paste, including resumes and postings that are not yours to use."
+          "title": "Drafting assistance",
+          "body": "The output is a draft for your review, including options intended to improve job description match and reduce stock phrasing."
         },
         {
-          "title": "Abuse the service",
-          "body": "No attempts to overload, break into or extract data from the site, its server or its payment flow."
-        },
-        {
-          "title": "Exploit minors",
-          "body": "No content that sexualizes or endangers children or minors in any way."
-        },
-        {
-          "title": "Promote violence or self-harm",
-          "body": "No content that glorifies violence, terrorism or self-harm."
-        },
-        {
-          "title": "Harass",
-          "body": "No hateful, harassing or illegally explicit content in the text you paste or the letters you generate."
-        },
-        {
-          "title": "Impersonate or deceive",
-          "body": "No misrepresenting identity, credentials or employers, and no deepfakes. The letters describe your real experience, written by you."
+          "title": "No outcome guarantee",
+          "body": "We do not guarantee interviews, job offers, employer responses or acceptance by any applicant tracking system."
         }
       ]
     },
     {
-      "id": "reporting",
-      "title": "Reporting and enforcement",
-      "body": "Report misuse through the [contact form](/contact/) with what you saw and where. We review reports within five business days. Enforcement runs a ladder: a warning or content removal first, suspension of credits for repeat cases, and termination of access for serious or continued breaches. Where the law requires it, we cooperate with law-enforcement requests."
+      "id": "your-content",
+      "title": "Your content and responsibility",
+      "body": "You keep ownership of the resume and posting text you provide and the drafts you generate. You must have the right to use that material and are responsible for checking facts, dates, qualifications and names before sending a letter to an employer."
     },
     {
-      "id": "liability",
-      "title": "Warranty and liability",
-      "body": "The service is provided as it is. Drafts are starting points written by software. How the writing works: the free on-page draft is assembled by a fixed rule-based engine that runs entirely in your browser — no AI model is called and your resume text never leaves your device. A paid credit step sends your resume text and the job posting to a large language model on our server — Google's Gemini family (gemini-2.5-pro) — which returns the structured draft; if we change the model or provider, this page will say so. Check every letter before you send it, and make sure its claims about you are true. To the fullest extent the law allows, the site is not liable for indirect or consequential loss arising from a draft, an export or a missed application."
+      "id": "credits-terms",
+      "title": "Credits, accounts and refunds",
+      "body": "Paid credit packs are one-time purchases whose credits do not expire or reset monthly. Sign-in is required at checkout to attach credits to your balance. Refund eligibility and the request process are stated in our [Refund Policy](/refund/), and pack prices appear on our [Pricing page](/pricing/)."
     },
     {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time; email hello@coverlettergeneratoronline.com to ask for your account data to be deleted. We can suspend or end access for a breach of these terms, as the enforcement section describes. Unused credits bought before a termination you caused are not refunded; see the [refund policy](/refund/) for refunds you request."
+      "id": "acceptable-use",
+      "title": "Acceptable use policy",
+      "body": "You may use the generator only for lawful job-application and professional communication tasks. The following six categories of use are prohibited in both the free tool and paid cloud generation:",
+      "items": [
+        {
+          "title": "Illegal or infringing activity",
+          "body": "Using the service to break the law, infringe copyright or other rights, or distribute material you have no right to use."
+        },
+        {
+          "title": "Malicious abuse",
+          "body": "Uploading malware, probing or disrupting systems, scraping at abusive volume, or attempting to bypass rate limits, security controls or payment checks."
+        },
+        {
+          "title": "Child sexual abuse or exploitation",
+          "body": "Creating, requesting, sharing or threatening to share child sexual abuse material or any content exploiting or sexualizing minors."
+        },
+        {
+          "title": "Violence, terrorism or self-harm",
+          "body": "Promoting terrorism, inciting credible violence, coordinating violent acts, or encouraging or instructing self-harm."
+        },
+        {
+          "title": "Hate, harassment or unlawful sexual content",
+          "body": "Targeted harassment, protected-characteristic hate speech, non-consensual intimate content, or unlawful sexual services or exploitation."
+        },
+        {
+          "title": "Impersonation, fraud or deceptive deepfakes",
+          "body": "Impersonating another person or employer to deceive, committing fraud, falsifying credentials, or creating deceptive synthetic impersonations."
+        }
+      ]
     },
     {
-      "id": "independence",
-      "title": "Independence",
-      "body": "This site is independent and not affiliated with, endorsed by or sponsored by any hiring platform or brand it names."
+      "id": "abuse-enforcement",
+      "title": "Abuse reporting and enforcement",
+      "body": "Report suspected abuse through the form on our [Contact page](/contact/). Include the relevant URL or output, the date and approximate time, what rule you believe was broken, and supporting details; do not send sensitive personal data that is not needed for review.",
+      "steps": [
+        {
+          "title": "Review window",
+          "body": "We review abuse reports within 5 business days. Reports of imminent physical danger or child exploitation are prioritized for immediate protective action."
+        },
+        {
+          "title": "Enforcement ladder",
+          "body": "Depending on severity and history, enforcement escalates from a warning or content rejection, to blocking generation or suspending account and credit access, to terminating access and deleting associated account data."
+        },
+        {
+          "title": "Legal escalation",
+          "body": "We cooperate with valid legal process and law-enforcement requests and report illegal material, including child sexual abuse material, to the appropriate authorities where required by law."
+        }
+      ]
+    },
+    {
+      "id": "disclaimers",
+      "title": "Disclaimers and liability",
+      "body": "The service is provided on an as-available basis. AI-generated wording can be generic or wrong for a specific employer, so treat every draft as material you must edit and verify. Nothing on the site is legal, immigration or financial advice.",
+      "items": [
+        {
+          "title": "Liability limit",
+          "body": "To the extent the law allows, our total liability for a paid-credit claim is limited to the amount you paid for the credits giving rise to that claim. Mandatory consumer rights are not excluded."
+        },
+        {
+          "title": "Termination for breach",
+          "body": "We may suspend or end access for a material breach of these terms. Where required by applicable consumer law, unused balances handled after termination are addressed under our refund terms."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of service",
+    "headline": "Terms of Service",
+    "mainEntityOfPage": "https://coverlettergeneratoronline.com/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Cover Letter Generator Online"
+    },
     "publisher": {
       "@type": "Organization",
-      "name": "Cover Letter Generator Online",
-      "url": "https://coverlettergeneratoronline.com/"
-    },
-    "url": "https://coverlettergeneratoronline.com/terms/"
+      "name": "Cover Letter Generator Online"
+    }
   }
 }

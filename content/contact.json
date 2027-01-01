@@ -1,49 +1,64 @@
 {
-  "title": "Contact Cover Letter Generator Online",
-  "description": "Contact Cover Letter Generator Online by form: report a draft that looks wrong, ask a billing question, request data deletion or suggest a feature.",
-  "h1": "Contact us",
-  "heroText": "Write to us through the form below, or email hello@coverlettergeneratoronline.com — it reaches the site's owner directly, and every message is read.",
+  "title": "Cover Letter Generator Online: Contact",
+  "description": "Contact Cover Letter Generator Online about a wrong draft, DOCX export, credit pack billing or privacy. See what details to include with your message.",
+  "h1": "Contact",
+  "heroText": "Write to Cover Letter Generator Online through the message form on this page. The form sends your note and reply details to the site's owner, and you can expect a reply through the contact details you provide within 5 business days.",
   "ctas": [
     {
-      "label": "Write a message",
-      "href": "/contact/",
+      "label": "Back to the cover letter generator",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Pick the line that fits and include what it asks for; that is what makes a message answerable.",
+      "title": "What to write in",
+      "body": "Choose the closest topic in your message so it reaches the right review. Each message is handled individually rather than added to a marketing list.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the resume text and job posting you used, the part of the draft that is off, and what you expected instead. That is what we need to reproduce the letter."
+          "body": "Tell us about a draft that missed the posting, ignored part of your experience, kept awkward stock phrasing after AI cliche cleanup, or a DOCX export that would not open cleanly."
         },
         {
-          "title": "Billing and credits",
-          "body": "Include the email used at checkout and roughly when you paid, and whether you are asking about a charge, missing credits or a refund."
+          "title": "Credits, billing or a missing feature",
+          "body": "Include credit-pack billing questions, a balance that does not match your purchase, duplicate charges, or a feature you wish the tool offered, such as options for an internship cover letter or a job-inquiry cold email."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Say what you want removed and the email the purchase was made with, if there was one. Requests are handled as the [privacy policy](/privacy/) describes."
-        },
-        {
-          "title": "Feature requests",
-          "body": "Tell us the job you were doing and what the tool left out. Requests from people applying to real postings are what shape the roadmap."
+          "title": "Privacy, deletion or abuse",
+          "body": "Send privacy or deletion requests, and report prohibited use under our [Terms of Service](/terms/). For a refund request, the details on our [Refund Policy](/refund/) page help us act faster."
         }
       ]
     },
     {
-      "id": "limits",
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Specific details let the owner reproduce the issue without guessing. You do not need to send sensitive documents that are unrelated to the problem.",
+      "steps": [
+        {
+          "title": "For a wrong result or export",
+          "body": "Paste the resume excerpt and job-description lines involved, the result you received, and the result you expected. For an export problem, name the file format and describe what appeared wrong when opened."
+        },
+        {
+          "title": "For billing or credits",
+          "body": "Give the checkout receipt or order reference, purchase date, pack name and the balance or charge you expected. Never write your full card number or security code in the form."
+        },
+        {
+          "title": "For privacy or abuse",
+          "body": "State what data or content you want reviewed, and for abuse include the date and any link or text that identifies the material, as described in our [Privacy Policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "out-of-scope",
       "title": "What we cannot help with",
-      "body": "We cannot write a letter for you by email, review your resume, or intervene with an employer. We are also independent of the hiring platforms named on this site, so account or application problems there belong to them."
+      "body": "We cannot write or submit applications on an employer's site, guarantee interviews or job offers, recover job-board accounts, or give legal and immigration advice. We also cannot retrieve a free on-device draft after you close or clear it from your browser, because that draft was never uploaded to us."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact",
+    "name": "Contact — Cover Letter Generator Online",
     "url": "https://coverlettergeneratoronline.com/contact/"
   }
 }

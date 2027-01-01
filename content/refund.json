@@ -1,25 +1,70 @@
 {
-  "title": "Refund Policy — Cover Letter Generator Online",
-  "description": "Refund Policy for Cover Letter Generator Online: data practices, commitments, and how to reach the operator.",
+  "title": "Cover Letter Generator Online: Refund Policy",
+  "description": "Read the Cover Letter Generator Online Refund Policy for one-time credit packs, including unused-credit eligibility, billing errors and how to request.",
   "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Cover Letter Generator Online. Practices change only after this page is updated.",
-  "ctas": [],
-  "sections": [
+  "heroText": "Credit packs from Cover Letter Generator Online are one-time purchases, not subscriptions, so no recurring renewal can occur after you buy. This policy explains when a pack or a charge can be refunded and how to ask.",
+  "ctas": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A one-off purchase takes effect when the payment succeeds and does not renew. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "label": "Compare credit packs",
+      "href": "/pricing/",
+      "primary": false
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "label": "Back to the cover letter generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "eligibility",
+      "title": "When a refund is available",
+      "body": "You can request a refund of a credit pack within 14 calendar days of purchase provided none of the credits from that pack have been spent. Approved refunds go back to the original payment method rather than being issued as extra credits.",
+      "items": [
+        {
+          "title": "Unused pack window",
+          "body": "If your credit balance shows that no credits from the pack were used, a request made within 14 calendar days is eligible for approval."
+        },
+        {
+          "title": "Statutory rights",
+          "body": "Nothing here removes mandatory consumer withdrawal or refund rights that apply in your country of residence."
+        }
+      ]
+    },
+    {
+      "id": "billing-errors",
+      "title": "Billing errors and failed purchases",
+      "body": "Verified duplicate charges and charges made in error are refunded after we confirm them against checkout records. If a payment was taken but credits never appeared on your account after you signed in, contact us so we can either credit the purchase or refund the confirmed charge."
+    },
+    {
+      "id": "non-refundable",
+      "title": "When credits are not refundable",
+      "body": "Because cloud credits pay for generation on a paid model, credits already spent cannot be returned. A pack with some credits used is generally non-refundable, and requests made more than 14 calendar days after purchase are outside the standard window, except where billing error, non-delivery or applicable law requires otherwise."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send your request through the form on our [Contact page](/contact/) within the 14-day window. Refund and cancellation wording in our [Terms of Service](/terms/) and [Pricing page](/pricing/) should match what you see at checkout.",
+      "steps": [
+        {
+          "title": "Include order details",
+          "body": "Provide the checkout receipt or order reference, purchase date, pack name and the reason for your request so the owner can locate the transaction."
+        },
+        {
+          "title": "Protect payment data",
+          "body": "Never paste your full card number, PIN or card security code into the message."
+        },
+        {
+          "title": "Review and repayment",
+          "body": "Eligible requests are reviewed and approved refunds are sent back through the payment provider; your bank or card issuer controls when the refund shows on your statement."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-31"
+    "name": "Refund Policy — Cover Letter Generator Online",
+    "url": "https://coverlettergeneratoronline.com/refund/"
   }
 }
