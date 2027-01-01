@@ -43,7 +43,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <div className="ss-hero">
           <div className="clgo-container">
             <h1>{content.h1}</h1>
-            <p className="ss-hero-intro">{rich(content.heroText)}</p>
+            <div className="ss-hero-intro">{rich(content.heroText)}</div>
             <div className="hero-ctas">
               {content.ctas.map((cta) => (
                 <a key={cta.href} className={cta.primary ? "ss-primary" : "hero-quiet"} href={cta.href}>
