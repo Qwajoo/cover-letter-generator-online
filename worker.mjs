@@ -203,7 +203,7 @@ async function retainedStyle(request, response, env, ctx) {
 
 // The kit's checkout handoff marks /api/pay/status and folds the inline
 // checkout request into its JSON form; everything beneath is the site's.
-export default checkoutHandoff(siteFetch);
+export default { fetch: checkoutHandoff(siteFetch) };
 
 async function siteFetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
