@@ -206,8 +206,21 @@ function ContinueHere({ here, options, googleReady, words }: {
   const emailRequest = useRef<AbortController | null>(null);
   useEffect(() => () => emailRequest.current?.abort(), []);
   const title = useId();
+  const [autoTap, setAutoTap] = useState(false);
+  // Non-blocking Google One Tap on desktop once per browser session. On mobile
+  // Google renders a bottom sheet over the primary action, so mobile visitors
+  // get the header Sign in button instead and anonymous drafting is untouched.
   useEffect(() => {
-    if (!visible || !options.google || !googleReady) return;
+    if (!googleReady || !options.google || visible) return;
+    try {
+      if (window.innerWidth < 768) return;
+      if (sessionStorage.getItem("clgo-one-tap-tried")) return;
+      sessionStorage.setItem("clgo-one-tap-tried", "1");
+      setAutoTap(true);
+    } catch { /* storage unavailable: skip background prompt */ }
+  }, [googleReady, options.google, visible]);
+  useEffect(() => {
+    if ((!visible && !autoTap) || !options.google || !googleReady) return;
     const client = options.google;
     const controller = new AbortController();
     let sdk: Identity | undefined;
@@ -235,14 +248,14 @@ function ContinueHere({ here, options, googleReady, words }: {
             headers:{"content-type":"application/json","x-requested-with":"fetch"},body:JSON.stringify({credential})});
           if (!res.ok || controller.signal.aborted) return;
           await refreshAccount();
-          if (accountNow().status === "signed-in") modal.current?.close();
+          if (accountNow().status === "signed-in" && modal.current?.open) modal.current.close();
         } catch { /* Keep the ordinary login choices available. */ }
       }});
       sdk?.prompt();
     }
     void start().catch(() => undefined);
     return () => { controller.abort(); sdk?.cancel(); };
-  }, [visible, options.google, googleReady]);
+  }, [visible, autoTap, options.google, googleReady]);
   return <>
     <button type="button" style={look.signIn} onClick={() => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true}); show(true); }}>{words.signIn}</button>
     <dialog ref={modal} aria-labelledby={title} onKeyDown={event=>{if(event.key==="Escape")modal.current?.close();}} onClose={() => {emailRequest.current?.abort(); emailRequest.current=null; setBusy(false); show(false); setMessage("");}}

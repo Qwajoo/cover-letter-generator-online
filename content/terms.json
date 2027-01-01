@@ -14,7 +14,7 @@
     {
       "id": "service",
       "title": "What the service provides",
-      "body": "Cover Letter Generator Online provides a free browser-based drafting tool and optional one-time cloud credit packs. Cloud drafts use a hosted language model through the site's backend to tailor text from the resume and job description you supply.",
+      "body": "Cover Letter Generator Online provides a free browser-based drafting tool and optional one-time cloud credit packs. The planned cloud service uses Google Gemini 2.5 Pro by default, or GPT-4o with an OpenAI connection. Free drafts use local rules in your browser. Cloud requests send your resume text and job description through our server for tailoring. Waffo processes payments.",
       "items": [
         {
           "title": "Drafting assistance",
@@ -34,7 +34,7 @@
     {
       "id": "credits-terms",
       "title": "Credits, accounts and refunds",
-      "body": "Paid credit packs are one-time purchases whose credits do not expire or reset monthly. Sign-in is required at checkout to attach credits to your balance. Refund eligibility and the request process are stated in our [Refund Policy](/refund/), and pack prices appear on our [Pricing page](/pricing/)."
+      "body": "Paid credit packs are one-time purchases whose credits do not expire or reset monthly. Sign-in is required at checkout to attach credits to your balance. Refund eligibility and the request process are stated in our [Refund Policy](/refund/), and pack prices appear on our [Pricing page](/pricing/). Waffo processes payments. If we terminate your account without a breach of these terms, we refund the unused portion of your purchased credits on a pro-rata basis."
     },
     {
       "id": "acceptable-use",
@@ -70,7 +70,7 @@
     {
       "id": "abuse-enforcement",
       "title": "Abuse reporting and enforcement",
-      "body": "Report suspected abuse through the form on our [Contact page](/contact/). Include the relevant URL or output, the date and approximate time, what rule you believe was broken, and supporting details; do not send sensitive personal data that is not needed for review.",
+      "body": "Report suspected abuse through the form on our [Contact page](/contact/). Include the relevant URL or output, the date and approximate time, what rule you believe was broken, and supporting details; do not send sensitive personal data that is not needed for review. Report abuse or request account deletion by email at hello@coverlettergeneratoronline.com.",
       "steps": [
         {
           "title": "Review window",

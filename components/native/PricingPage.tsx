@@ -1,9 +1,4 @@
-// The pricing page: the packs first (what a credit buys, what it costs,
-// that it is one-time and never expires), then the comparison table, then
-// the answers. Prices are the contract's; checkout is not open yet, so each
-// paid card's action is its real checkout entry point in its pending state —
-// pressing it reaches that tier's /api/pay/checkout, which answers a
-// plain-language page until the store opens.
+// Show the approved packs without a checkout action while sales are paused.
 
 import { Cards, Faq, Section } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
@@ -43,8 +38,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     className={itemIndex === 1 ? "plan-card is-featured" : "plan-card"}
                   >
                     <h3>{item.title}</h3>
-                    <strong className="pack-price">{item.body.split(" once.")[0]}</strong>
-                    {paragraphsOf(item.body, item.title)}
+                    <strong className="pack-price">{item.body.slice(0, item.body.indexOf(". ")+1)}</strong>
+                    {paragraphsOf(item.body.slice(item.body.indexOf(". ")+2), item.title)}
                   </article>
                 ))}
               </div>
