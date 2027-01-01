@@ -1,54 +1,222 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every visitor-facing word the site's own code writes — chrome labels, tool
+// states and errors, form labels, status lines — lives here by key. Pages pass
+// uiStringsFor(config.language) into client components as props; a client
+// component never imports lib/site-config or lib/content. The values come from
+// the approved drafts and the approved copy in content/*.json: this file
+// carries them by key, it does not invent wording.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type UiStrings = {
+  // chrome
+  skipToContent: string;
+  mainNavLabel: string;
+  menuOpen: string;
+  menuClose: string;
+  // tool inputs
+  resumeLabel: string;
+  resumePlaceholder: string;
+  jobLabel: string;
+  jobPlaceholder: string;
+  wordsSuffix: string;
+  moreOptions: string;
+  toneLabel: string;
+  toneProfessional: string;
+  toneWarm: string;
+  toneDirect: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  companyLabel: string;
+  companyPlaceholder: string;
+  // tool action
+  generate: string;
+  generateWorking: string;
+  freeNote: string;
+  draftsLeft: string;
+  draftsOutNote: string;
+  chipsGroupLabel: string;
+  // tool idle pane
+  idleMeta: string;
+  idleHeading: string;
+  idleBody: string;
+  loadExample: string;
+  // tool working pane
+  workingMeta: string;
+  workingHead: string;
+  draftProgressLabel: string;
+  workingPara: string;
+  // tool result pane
+  resultRegionLabel: string;
+  humanVoiceLabel: string;
+  wordsInside: string;
+  wordsOver: string;
+  coveredLabel: string;
+  partialLabel: string;
+  missingLabel: string;
+  copyDraft: string;
+  copied: string;
+  copyFailed: string;
+  downloadTxt: string;
+  editHint: string;
+  sampleFlag: string;
+  noteFallback: string;
+  // rewrite chips
+  chipShorter: string;
+  chipMoreProfessional: string;
+  chipAchievements: string;
+  chipSkillsMatch: string;
+  chipUndo: string;
+  chipResetEdits: string;
+  // tool errors
+  errorMissingJob: string;
+  errorMissingResume: string;
+  // kit offer (words from the pricing contract)
+  kitHeading: string;
+  kitBody: string;
+  offerButton: string;
+  offerTerms: string;
+  // contact form
+  contactEmailLabel: string;
+  contactMessageLabel: string;
+  contactSubmit: string;
+  contactSending: string;
+  contactSent: string;
+  contactError: string;
+  statusStripFacts: readonly string[];
+  onThisPage: string;
+  contactFormHeading: string;
+  faqHeading: string;
+  checkedLabel: string;
+  limitClosedText: string;
+  kitClosedText: string;
+  packPricesLink: string;
+  planSoonChip: string;
+  // optional role field, edit/read views, cliché meta, limit card, kit bullets
+  roleLabel: string;
+  rolePlaceholder: string;
+  editToggle: string;
+  readToggle: string;
+  editingRegionLabel: string;
+  clicheMetaOne: string;
+  clicheMetaMany: string;
+  clicheNone: string;
+  limitTitle: string;
+  limitFreeLabel: string;
+  limitPaidLabel: string;
+  draftsUnit: string;
+  kitBullets: readonly string[];
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+const EN: UiStrings = {
+  skipToContent: "Skip to content",
+  mainNavLabel: "Primary",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+
+  resumeLabel: "Resume text",
+  resumePlaceholder: "Paste your resume — job titles, dates, skills, numbers",
+  jobLabel: "Job description",
+  jobPlaceholder: "Paste the full job posting, requirements included",
+  wordsSuffix: "words",
+  moreOptions: "More options",
+  toneLabel: "Tone",
+  toneProfessional: "Professional",
+  toneWarm: "Warm",
+  toneDirect: "Direct",
+  nameLabel: "Your name (optional)",
+  namePlaceholder: "Jordan Reyes",
+  companyLabel: "Company (optional)",
+  companyPlaceholder: "Northwind Software",
+  roleLabel: "Role title (optional)",
+  rolePlaceholder: "Marketing Specialist",
+
+  generate: "Generate my tailored draft",
+  generateWorking: "Writing your draft…",
+  freeNote: "Free · no sign-up · 3 drafts a day",
+  draftsLeft: "{n} free drafts left today",
+  draftsOutNote:
+    "That's today's three free drafts on this device — they reset tomorrow. Cloud-written kits come from the credit packs.",
+  chipsGroupLabel: "Rewrite the draft",
+
+  idleMeta: "Your letter appears here",
+  idleHeading: "Human-Voice — · — words",
+  idleBody:
+    "Three to four paragraphs, 250–400 words, each one tagged in the margin with the posting requirement it answers.",
+  loadExample: "Load a real example",
+
+  workingMeta: "Working on your device",
+  workingHead: "Matching {n} posting requirements to your resume…",
+  draftProgressLabel: "Draft progress",
+  workingPara: "Writing paragraph {p} of {n}",
+
+  resultRegionLabel: "Tailored cover letter draft",
+  humanVoiceLabel: "Human-Voice",
+  wordsInside: "{w} words · inside 250–400",
+  wordsOver: "{w} words · over the 250–400 range",
+  coveredLabel: "Covered",
+  partialLabel: "Partly covered",
+  missingLabel: "Missing",
+  copyDraft: "Copy draft",
+  copied: "Copied",
+  copyFailed: "Copy failed — select the text and copy it manually.",
+  downloadTxt: "Download .txt",
+  editHint: "Editable — the score, word count and cliché flags update as you type.",
+  editToggle: "Edit draft",
+  readToggle: "Read view",
+  editingRegionLabel: "Edit your draft",
+  clicheMetaOne: "1 flagged cliché: {list}. Editing it is easier than it looks — it is struck on the sheet.",
+  clicheMetaMany: "{n} flagged clichés: {list}. Editing them is easier than it looks — they are struck on the sheet.",
+  clicheNone: "No AI clichés flagged.",
+  limitTitle: "Your 3 free drafts for today are used",
+  limitFreeLabel: "Free",
+  limitPaidLabel: "Paid credit packs",
+  limitClosedText: "That's the day's three free drafts — they reset tomorrow. The paid packs are not on sale yet; their prices are final on the pricing page.",
+  kitClosedText: "Cloud-written kits and clean DOCX/PDF export are sold in one-time packs from $4.99. Buying opens here shortly — the pack prices are final.",
+  packPricesLink: "See pack prices",
+  planSoonChip: "Checkout opens here shortly",
+  draftsUnit: "drafts",
+  kitBullets: [
+    "Three tailored tone versions of your letter",
+    "Every line annotated against the posting's requirements",
+    "Clean .docx / .pdf exports plus follow-up emails",
+  ],
+  sampleFlag: "Sample — loaded from the tool's real example inputs",
+  noteFallback: "—",
+
+  chipShorter: "Shorter",
+  chipMoreProfessional: "More professional",
+  chipAchievements: "Achievements",
+  chipSkillsMatch: "Skills match",
+  chipUndo: "Undo",
+  chipResetEdits: "Reset edits",
+
+  errorMissingJob: "Paste the job description — the full posting, requirements included.",
+  errorMissingResume: "Paste your resume — plain text is fine.",
+
+  kitHeading: "Want the cloud-written kit?",
+  kitBody:
+    "The same resume and posting, written by the stronger cloud model: three tone variants with deeper tailoring, clean DOCX and PDF export, and the hiring-manager outreach emails. One credit per run, from a one-time pack that never expires.",
+  offerButton: "See pack prices — from $4.99",
+  offerTerms: "One-time packs · from $4.99 · credits never expire",
+
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Your message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message sent — we reply within two working days.",
+  contactError: "Sending failed — try again, or email hello@coverlettergeneratoronline.com.",
+  statusStripFacts: [
+    "Free — runs on your device",
+    "No sign-up",
+    "Your resume never leaves your device",
+    "Three free drafts a day",
+  ],
+  onThisPage: "On this page",
+  contactFormHeading: "Send a message",
+  faqHeading: "Frequently asked questions",
+  checkedLabel: "Checked:",
+};
+
+// The site ships in English; when the platform mounts a second locale the map
+// for it is added beside EN and selected here by language code.
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return EN;
 }

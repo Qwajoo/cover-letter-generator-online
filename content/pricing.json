@@ -5,40 +5,32 @@
   "heroText": "You pay once and the credits stay yours until you use them. There is no subscription, no monthly renewal and nothing to cancel: each pack is a single purchase of credits for the model-written kits, cliche rewriting and clean exports that the browser draft cannot do.",
   "ctas": [
     {
-      "label": "Buy 50 credits",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pack-50",
-      "provider": "stripe"
-    },
-    {
       "label": "Start a free draft",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "The packs",
-      "body": "Three packs, one free path. Every paid pack unlocks the same capabilities; the packs differ only in size.",
+      "body": "Three packs, one free path. Every paid pack unlocks the same capabilities; the packs differ only in size. The engine behind it: free drafts are assembled by a rule-based engine in your browser — no model is called and nothing is uploaded — while paid steps are written by Google's Gemini family of large language models (gemini-2.5-pro) on our server. This page names the model so you always know what is writing your letter. Checkout is not open yet: the packs below are priced exactly as they will be sold — one-time, in US dollars, credits that never expire — and until it opens nothing on this site costs anything.",
       "items": [
         {
           "title": "Free",
           "body": "A real tailored draft from your resume and the job posting, in minutes, no account. Read and edit the full draft in your browser, get the Human-Voice score and the AI-cliche list, and copy to clipboard. Up to 3 drafts a day."
         },
         {
-          "title": "25 Credits",
-          "body": "$4.99 once. Credits never expire — 1 credit writes a cloud-tailored letter or 3-variant kit, rewrites all flagged cliches, or exports a clean DOCX/PDF. 20¢ a letter. Suits one focused application week."
+          "title": "25 Credits — $4.99",
+          "body": "$4.99 once. 25 credits that never expire. One credit writes a cloud-tailored letter or a 3-variant kit, rewrites all flagged cliches, or exports a clean DOCX/PDF. 20¢ a letter. Suits one focused application week."
         },
         {
-          "title": "50 Credits",
-          "body": "$6.99 once. Never expire, 14¢ a letter — twice the credits of the small pack for $2 more. Best value. Suits an active seeker applying to several roles this month."
+          "title": "50 Credits — $6.99",
+          "body": "$6.99 once. 50 credits that never expire — 14¢ a letter. Suits an active seeker applying to several roles this month."
         },
         {
-          "title": "100 Credits",
-          "body": "$10.99 once. Never expire, 11¢ a letter — the lowest per-letter price. Suits a full job search or a career changer applying wide."
+          "title": "100 Credits — $10.99",
+          "body": "$10.99 once. 100 credits that never expire — 11¢ a letter, the lowest per-letter price. Suits a full search: many postings, career-change pivots and rewrites, covered to the end."
         }
       ]
     },
@@ -50,9 +42,9 @@
         "caption": "Pack comparison",
         "columns": [
           "Free",
-          "25 Credits",
-          "50 Credits",
-          "100 Credits"
+          "25 Credits — $4.99",
+          "50 Credits — $6.99",
+          "100 Credits — $10.99"
         ],
         "rows": [
           {
@@ -60,7 +52,8 @@
               "Price",
               "$0",
               "$4.99 once",
-              "$6.99 once"
+              "$6.99 once",
+              "$10.99 once"
             ],
             "status": "working",
             "recordKey": "pricing-prices",
@@ -71,7 +64,8 @@
               "Credits",
               "3 device drafts a day",
               "25, never expire",
-              "50, never expire"
+              "50, never expire",
+              "100, never expire"
             ],
             "status": "working",
             "recordKey": "pricing-credits",
@@ -79,10 +73,11 @@
           },
           {
             "cells": [
-              "Price per letter",
+              "Price per credit (letter or kit)",
               "—",
               "20¢",
-              "14¢"
+              "14¢",
+              "11¢"
             ],
             "status": "working",
             "recordKey": "pricing-per-letter",
@@ -92,6 +87,7 @@
             "cells": [
               "Multi-variant kit on a stronger model",
               "—",
+              "Yes",
               "Yes",
               "Yes"
             ],
@@ -104,6 +100,7 @@
               "AI-cliche rewriting",
               "Cliche list only",
               "Yes",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -114,6 +111,7 @@
             "cells": [
               "Clean DOCX/PDF download",
               "—",
+              "Yes",
               "Yes",
               "Yes"
             ],
@@ -126,7 +124,8 @@
               "Best for",
               "Trying the tool",
               "One focused week",
-              "Several roles this month"
+              "Several roles this month",
+              "A full search"
             ],
             "status": "working",
             "recordKey": "pricing-buyer",
@@ -188,21 +187,24 @@
         "offers": [
           {
             "@type": "Offer",
-            "name": "25 Credits",
+            "name": "25 Credits — $4.99",
             "price": "4.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "One-time pack, 25 cloud generations, never expire"
           },
           {
             "@type": "Offer",
-            "name": "50 Credits",
+            "name": "50 Credits — $6.99",
             "price": "6.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "One-time pack, 50 cloud generations, never expire"
           },
           {
             "@type": "Offer",
-            "name": "100 Credits",
+            "name": "100 Credits — $10.99",
             "price": "10.99",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "description": "One-time pack, 100 cloud generations, never expire"
           }
         ]
       },

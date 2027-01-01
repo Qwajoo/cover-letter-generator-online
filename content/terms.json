@@ -50,12 +50,12 @@
     {
       "id": "liability",
       "title": "Warranty and liability",
-      "body": "The service is provided as it is. Drafts are starting points written by software: check every letter before you send it, and make sure its claims about you are true. To the fullest extent the law allows, the site is not liable for indirect or consequential loss arising from a draft, an export or a missed application."
+      "body": "The service is provided as it is. Drafts are starting points written by software. How the writing works: the free on-page draft is assembled by a fixed rule-based engine that runs entirely in your browser — no AI model is called and your resume text never leaves your device. A paid credit step sends your resume text and the job posting to a large language model on our server — Google's Gemini family (gemini-2.5-pro) — which returns the structured draft; if we change the model or provider, this page will say so. Check every letter before you send it, and make sure its claims about you are true. To the fullest extent the law allows, the site is not liable for indirect or consequential loss arising from a draft, an export or a missed application."
     },
     {
       "id": "termination",
       "title": "Termination",
-      "body": "You can stop using the site at any time and ask for your account data to be deleted. We can suspend or end access for a breach of these terms, as the enforcement section describes. Unused credits bought before a termination you caused are not refunded; see the [refund policy](/refund/) for refunds you request."
+      "body": "You can stop using the site at any time; email hello@coverlettergeneratoronline.com to ask for your account data to be deleted. We can suspend or end access for a breach of these terms, as the enforcement section describes. Unused credits bought before a termination you caused are not refunded; see the [refund policy](/refund/) for refunds you request."
     },
     {
       "id": "independence",

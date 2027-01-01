@@ -1,3 +1,8 @@
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -196,12 +201,25 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-export default {
-  async fetch(request, env, ctx) {
+// The kit's checkout handoff marks /api/pay/status and folds the inline
+// checkout request into its JSON form; everything beneath is the site's.
+export default checkoutHandoff(siteFetch);
+
+async function siteFetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform relay and sign-in first (the kit modules answer their own
+    // routes), then the site's own API, then the static asset pipeline.
+    const relay = await handleShipsiteRelay(request, env).catch(() => null);
+    if (relay) return relay;
+    const auth = await handleShipsiteAuth(request, env);
+    if (auth) return auth;
+    const requestPath = new URL(request.url).pathname;
+    if (requestPath === "/api" || requestPath.startsWith("/api/")) {
+      return handleApi(request, env, ctx);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -215,6 +233,8 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    // Every page and redirect of a preview carries noindex, whatever host.
+    if (env.SHIPSITE_ENVIRONMENT !== "production") headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
@@ -245,5 +265,4 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
-};
+}

@@ -1,40 +1,25 @@
 {
-  "title": "Cookies — Cover Letter Generator Online",
-  "description": "The cookies Cover Letter Generator Online uses: only what sign-in and checkout need. No advertising or tracking cookies, and how to clear them.",
-  "h1": "Cookie policy",
-  "heroText": "This site sets only the cookies sign-in and checkout need to work. There are no advertising or tracking cookies.",
+  "title": "Cookie Policy — Cover Letter Generator Online",
+  "description": "Cookie Policy for Cover Letter Generator Online: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Cover Letter Generator Online. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookie-categories",
-      "title": "What we set",
-      "body": "Two categories, both necessary.",
-      "items": [
-        {
-          "title": "Sign-in cookies",
-          "body": "Keep you signed in after you buy credits, so the purchase is linked to your session."
-        },
-        {
-          "title": "Checkout cookies",
-          "body": "Set by the hosted payment provider during checkout to complete the payment securely."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "consent-withdrawal",
-      "title": "Consent and withdrawal",
-      "body": "No consent banner is shown because nothing beyond these necessary cookies is set. To withdraw, clear this site's cookies in your browser settings; sign-in and checkout will simply ask again next time."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Cover Letter Generator Online",
-      "url": "https://coverlettergeneratoronline.com/"
-    },
-    "url": "https://coverlettergeneratoronline.com/cookies/"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-31"
   }
 }
