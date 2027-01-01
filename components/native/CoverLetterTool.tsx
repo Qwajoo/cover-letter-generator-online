@@ -225,14 +225,11 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
 
   const run = useCallback(() => {
     if (phase === "working") return;
-    if (jobWords < 30) {
-      setErrorCode("missing_job");
+    if (!resume.trim() || jobWords < 30) {
+      const missingResume = !resume.trim();
+      setErrorCode(missingResume ? "missing_resume" : "missing_job");
       setPhase("error");
-      return;
-    }
-    if (!resume.trim()) {
-      setErrorCode("missing_resume");
-      setPhase("error");
+      document.getElementById(missingResume ? "resume" : "job")?.focus();
       return;
     }
     const input: GenerateInput = {
@@ -400,7 +397,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
       </div>
       <div className="ss-action-row">
         <PrimaryAction type="button" onClick={run} data-tool-run="" aria-disabled={phase === "working" || !resume.trim() || jobWords < 30 || undefined}>
-          <span className="btn-label-rest">{strings.generate}</span>
+          <span className="btn-label-rest">{!resume.trim() ? (jobWords < 30 ? strings.needBoth : strings.needResume) : jobWords < 30 ? strings.needJob : strings.generate}</span>
           <span className="btn-label-working">{strings.generateWorking}</span>
         </PrimaryAction>
         <p className="proof-meta">{strings.freeNote}</p>

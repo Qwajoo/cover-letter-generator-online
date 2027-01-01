@@ -10,7 +10,7 @@
       "primary": false,
       "action": "checkout",
       "product": "pack_25",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
       "label": "Buy 100-Credit Pack",
@@ -18,7 +18,7 @@
       "primary": true,
       "action": "checkout",
       "product": "pack_100",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [

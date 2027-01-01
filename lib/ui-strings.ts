@@ -27,6 +27,9 @@ export type UiStrings = {
   companyLabel: string;
   companyPlaceholder: string;
   // tool action
+  needBoth: string;
+  needResume: string;
+  needJob: string;
   generate: string;
   generateWorking: string;
   freeNote: string;
@@ -112,9 +115,9 @@ const EN: UiStrings = {
   menuOpen: "Menu",
   menuClose: "Close menu",
 
-  resumeLabel: "Resume text",
+  resumeLabel: "Paste your resume text",
   resumePlaceholder: "Paste your resume — roles, dates and measured results (up to 15,000 characters)",
-  jobLabel: "Job description",
+  jobLabel: "Paste the job description",
   jobPlaceholder: "Paste the full posting, including duties and requirements (at least 30 words)",
   wordsSuffix: "words",
   moreOptions: "More options",
@@ -129,19 +132,22 @@ const EN: UiStrings = {
   roleLabel: "Role title (optional)",
   rolePlaceholder: "Marketing Specialist",
 
+  needBoth: "Add resume and job to generate",
+  needResume: "Add resume to generate",
+  needJob: "Add 30 job words to generate",
   generate: "Generate my tailored draft",
   generateWorking: "Writing your draft…",
   freeNote: "Free · no sign-up · runs in your browser",
-  draftsLeft: "{n} free drafts left today",
+  draftsLeft: "No daily draft limit",
   draftsOutNote:
-    "That's today's three free drafts on this device — they reset tomorrow. Cloud-written kits come from the credit packs.",
+    "Free drafts run on this device.",
   chipsGroupLabel: "Rewrite the draft",
 
   idleMeta: "Your letter appears here",
   idleHeading: "Human-Voice — · — words",
   idleBody:
     "Three to four paragraphs, 250–400 words, each one tagged in the margin with the posting requirement it answers.",
-  loadExample: "Load a real example",
+  loadExample: "Try this sample",
 
   workingMeta: "Working on your device",
   workingHead: "Matching {n} posting requirements to your resume…",
@@ -166,14 +172,14 @@ const EN: UiStrings = {
   clicheMetaOne: "1 flagged cliché: {list}. Editing it is easier than it looks — it is struck on the sheet.",
   clicheMetaMany: "{n} flagged clichés: {list}. Editing them is easier than it looks — they are struck on the sheet.",
   clicheNone: "No AI clichés flagged.",
-  limitTitle: "Your 3 free drafts for today are used",
+  limitTitle: "Free on-device drafts",
   limitFreeLabel: "Free",
   limitPaidLabel: "Paid credit packs",
-  limitClosedText: "That's the day's three free drafts — they reset tomorrow. The paid packs are not on sale yet; their prices are final on the pricing page.",
+  limitClosedText: "The paid packs are not on sale yet; their prices are final on the pricing page.",
   kitClosedText: "Cloud-written kits and clean DOCX/PDF export are sold in one-time packs from $4.99. Buying opens here shortly — the pack prices are final.",
   packPricesLink: "See pack prices",
   planBuyLabel: "Buy this pack",
-  planSoonChip: "Checkout opens here shortly",
+  planSoonChip: "Credit packs are not on sale yet. Free drafts are available now.",
   draftsUnit: "drafts",
   kitBullets: [
     "Three tailored tone versions of your letter",
@@ -209,7 +215,7 @@ const EN: UiStrings = {
     "Free — runs on your device",
     "No sign-up",
     "Your resume never leaves your device",
-    "Three free drafts a day",
+    "No daily draft limit",
   ],
   onThisPage: "On this page",
   contactFormHeading: "Send a message",

@@ -4,18 +4,18 @@
  * Cover Letter Generator Online — the site's own stylesheet.
  * app/frame.css (platform) owns the geometry: widths, the page's lines,
  * spacing, type scale, control sizes and the ss-* structure classes.
- * components/native/recipe-styles.ts owns the look: palette, Spectral +
- * Manrope, buttons, chips, pills, the proof sheet, plans and the closing.
+ * components/native/recipe-styles.ts owns the look: palette, Bitter +
+ * DM Sans, buttons, chips, pills, the proof sheet, plans and the closing.
  * This file carries only what neither defines: the tool's working state,
  * the result pane's extras, the sample flag, the status strip's inner row
  * and a few focus details.
  */
 
 :root {
-  --clgo-ink: #13201b;
-  --clgo-muted: #42574b;
-  --clgo-line: #b9c7bd;
-  --clgo-marker: #f0b03c;
+  --clgo-ink: #14251F;
+  --clgo-muted: #41564D;
+  --clgo-line: #C7D3CB;
+  --clgo-marker: #D9A52B;
 }
 
 /* --- the Generate button's working state: labels swap, the press reads busy --- */
@@ -176,3 +176,20 @@
 /* Field labels never run into their live counters. */
 .ss-field-label { display: flex; align-items: baseline; gap: 10px; }
 .ss-field-label .ss-field-label-meta { margin-left: auto; white-space: nowrap; }
+
+/* Keep the workbench and its status line on the same rails as the header. */
+.ss-hero .clgo-container, .ss-status-strip .ss-status-inner {
+  width: min(1200px, calc(100% - 32px)); max-width:1200px;
+  margin-inline:auto; padding-inline:0;
+}
+.ss-hero #tool, #tool .ss-tool, #tool .ss-tool-body { width:100%; max-width:none; min-width:0; }
+#tool .ss-tool-part, #tool .ss-field { min-width:0; width:100%; }
+#tool textarea { width:100%; resize:vertical; }
+#tool .ss-primary { min-height:48px; transition:background-color .16s; }
+#tool .ss-primary[aria-disabled=true] { background:#48645a; color:white; }
+.editorial-section:nth-child(even) { background:var(--surface); }
+.ss-footer a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+@media(max-width:680px) {
+  .ss-status-strip .ss-status-inner {justify-content:flex-start; text-align:left;}
+  #tool textarea {font-size:16px;}
+}

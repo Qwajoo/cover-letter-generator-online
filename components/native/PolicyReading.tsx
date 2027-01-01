@@ -25,7 +25,7 @@ export function PolicyReading({
         <div className="clgo-container">
           <p className="doc-eyebrow">{config.brandName}</p>
           <h1>{content.h1}</h1>
-          <p className="doc-hero-lead">{rich(content.heroText)}</p>
+          <div className="doc-hero-lead">{rich(content.heroText)}</div>
         </div>
       </header>
       <div className="doc-body">
@@ -46,7 +46,7 @@ export function PolicyReading({
             {(section.items ?? []).map((item) => (
               <div className="doc-item" key={item.title}>
                 <h3>{item.title}</h3>
-                <p>{rich(item.body)}</p>
+                <div>{rich(item.body)}</div>
               </div>
             ))}
           </Section>

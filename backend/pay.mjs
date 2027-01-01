@@ -11,11 +11,10 @@ import { baseHeaders, humanPage, randomId, secureJson } from "./util.mjs";
 
 // The selling contract (pricing.md, contract_version monetization/1.3):
 // one-time credit packs, prices in decimal dollars, credits never expire, one
-// credit = one cloud generation. Exactly three packs: 25 / 50 / 100 credits.
+// credit = one cloud generation. Two packs: 25 / 100 credits.
 export const PACKS = [
   { id: "pack-25", name: "25 Credits", price: 4.99, credits: 25, productVar: "WAFFO_PRODUCT_PACK_25" },
-  { id: "pack-50", name: "50 Credits", price: 6.99, credits: 50, productVar: "WAFFO_PRODUCT_PACK_50" },
-  { id: "pack-100", name: "100 Credits", price: 10.99, credits: 100, productVar: "WAFFO_PRODUCT_PACK_100" },
+  { id: "pack-100", name: "100 Credits", price: 9.99, credits: 100, productVar: "WAFFO_PRODUCT_PACK_100" },
 ];
 
 function paymentMode(env) {
@@ -191,7 +190,7 @@ function orderProductId(order) {
 export async function handlePayPlan(request, env) {
   const account = await accountFor(request, env).catch(() => null);
   const body = {
-    free: { drafts_per_day: 3, runs_on: "visitor browser", exports: "text copy only" },
+    free: { drafts_per_day: null, runs_on: "visitor browser", exports: "text copy only" },
     packs: PACKS.map((pack) => ({
       id: pack.id,
       name: pack.name,

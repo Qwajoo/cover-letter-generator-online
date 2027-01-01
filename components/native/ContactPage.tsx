@@ -18,7 +18,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         <div className="ss-hero">
           <div className="clgo-container">
             <h1>{content.h1}</h1>
-            <p className="ss-hero-intro">{rich(content.heroText)}</p>
+            <div className="ss-hero-intro">{rich(content.heroText)}</div>
             <div className="hero-ctas">
               {content.ctas.map((cta) => (
                 <a key={cta.href} className={cta.primary ? "ss-primary" : "hero-quiet"} href={cta.href}>
@@ -53,7 +53,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
                 {section.items.map((item) => (
                   <div className="doc-item" key={item.title}>
                     <h3>{item.title}</h3>
-                    <p>{rich(item.body)}</p>
+                    <div>{rich(item.body)}</div>
                   </div>
                 ))}
               </div>
