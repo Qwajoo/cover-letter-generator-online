@@ -1,6 +1,8 @@
 // The site's own API router. Kit modules (relay, auth) answer before this;
 // anything under /api that no route claims is a 404 — JSON for fetch callers,
 // the site's own 404 page for a visitor's browser.
+import { fallbackAuth } from './auth.mjs';
+import { stripeWebhook } from './stripe.mjs';
 import { handleContact } from "./contact.mjs";
 import { handleEvents } from "./events.mjs";
 import { handleGenerate } from "./generate.mjs";
@@ -16,6 +18,8 @@ export async function handleApi(request, env, ctx) {
   }
   const route = request.method + " " + path;
   try {
+    if (path.startsWith('/api/auth/')) return await fallbackAuth(request,env,route);
+    if (route === 'POST /api/pay/webhook' && request.headers.has('stripe-signature')) return await stripeWebhook(request,env);
     if (route === "POST /api/_site/contact" || route === "POST /api/contact") return await handleContact(request, env);
     if (route === "POST /api/_site/events") return await handleEvents(request, env);
     if (route === "POST /api/generate/cloud") return await handleGenerate(request, env, ctx);

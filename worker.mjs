@@ -1,4 +1,4 @@
-import { tester } from "./backend/preview.mjs";
+import { fulfillStripeEvent } from "./backend/stripe.mjs";
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
@@ -213,17 +213,13 @@ async function siteFetch(request, env, ctx) {
     if (canonical) return Response.redirect(canonical, 308);
     // Platform relay and sign-in first (the kit modules answer their own
     // routes), then the site's own API, then the static asset pipeline.
-    const authPath = new URL(request.url).pathname.replace(/\/+$/, "");
-    if (authPath.startsWith("/api/auth/") && !await tester(request, env)) {
-      const headers = { "Cache-Control": "private, no-store" };
-      if (authPath === "/api/auth/config") return Response.json({ sign_in_ready: false }, { headers });
-      if (authPath === "/api/auth/me") return Response.json({ signedIn: false }, { headers });
-      if (authPath !== "/api/auth/logout") return new Response("Unavailable", { status: 403, headers });
-    }
-    const relay = await handleShipsiteRelay(request, env).catch(() => null);
-    if (relay) return relay;
-    const auth = await handleShipsiteAuth(request, env);
-    if (auth) return auth;
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
     const requestPath = new URL(request.url).pathname;
     if (requestPath === "/api" || requestPath.startsWith("/api/")) {
       return handleApi(request, env, ctx);

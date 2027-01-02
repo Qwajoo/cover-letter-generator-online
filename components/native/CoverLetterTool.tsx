@@ -1,5 +1,6 @@
 "use client";
 
+import {ImportResume, LetterKit} from "./LetterKit";
 // The home tool: the comp's tool surface ported one-to-one (ss-tool with an
 // input part and a result part) on top of the real draft engine. The free
 // path runs entirely in the browser — the resume text never leaves the
@@ -635,6 +636,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
             <details className="ss-tool-more">
               <summary>{strings.moreOptions}</summary>
               {optionsPart}
+              <ImportResume apply={setResume} />
             </details>
           </div>
           <div className="ss-tool-part result-part" aria-live="polite">
@@ -645,6 +647,7 @@ export default function CoverLetterTool({ strings, offer, lang }: CoverLetterToo
           </div>
         </div>
       </section>
+      <LetterKit resume={resume} job={job} />
       {phase === "result" && salesOpen ? (
         <OfferCard
           moment="result"

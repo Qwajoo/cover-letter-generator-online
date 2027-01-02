@@ -17,7 +17,7 @@ export async function sessionOf(request, env) {
       .bind(tokenHash)
       .first();
     if (!row) return null;
-    if (row.expires_at && Date.parse(String(row.expires_at)) < Date.now()) return null;
+    if (!row.user_sub || !(Date.parse(String(row.expires_at)) > Date.now())) return null;
     return { userSub: String(row.user_sub || ""), email: String(row.user_email || ""), sessionId: String(row.id || "") };
   } catch {
     return null;
@@ -110,16 +110,16 @@ export async function moveCredits(env, userId, delta, reason, refId, createdAt) 
 // A technical failure upstream must not reach this function.
 export async function spendCredit(env, userId, reason, refId, createdAt) {
   try {
-    const result = await env.DB
-      .prepare("UPDATE credit_balance SET credits = credits - 1, updated_at = ? WHERE user_id = ? AND credits >= 1")
-      .bind(createdAt, userId)
-      .run();
-    if (!result.meta || !result.meta.changes) return false;
-    await env.DB
-      .prepare("INSERT INTO credit_ledger (id, user_id, delta, reason, ref_id, created_at) VALUES (?, ?, -1, ?, ?, ?) ON CONFLICT DO NOTHING")
-      .bind(randomId("led_", 8), userId, reason, String(refId || "").slice(0, 200), createdAt)
-      .run();
-    return true;
+    const id = randomId('led_', 16);
+    const results = await env.DB.batch([
+      env.DB.prepare(`INSERT INTO credit_ledger (id,user_id,delta,reason,ref_id,created_at)
+        SELECT ?,user_id,-1,?,?,? FROM credit_balance WHERE user_id=? AND credits>=1`)
+        .bind(id,reason,String(refId || '').slice(0,200),createdAt,userId),
+      env.DB.prepare(`UPDATE credit_balance SET credits=credits-1,updated_at=?
+        WHERE user_id=? AND EXISTS(SELECT 1 FROM credit_ledger WHERE id=?)`)
+        .bind(createdAt,userId,id)
+    ]);
+    return results.every(r => r.success && r.meta?.changes === 1);
   } catch {
     return false;
   }

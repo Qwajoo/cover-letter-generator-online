@@ -198,10 +198,16 @@ export async function handleGenerate(request, env, ctx) {
   const letter = [parsed?.letter, parsed?.variants?.[tone], parsed?.variants?.direct].find(
     (value) => typeof value === "string" && value.trim().length > 40
   );
-  if (!letter) {
+  const variants = normalizeVariants(parsed?.variants);
+  const match = normalizeMatch(parsed?.requirement_match);
+  const letters = Object.values(variants);
+  const emails = [parsed?.cold_email, parsed?.follow_up_email];
+  if (!letter || new Set(letters).size !== 3 || letters.some(text => text.length <= 40) ||
+      [...letters, letter, ...emails].some(text => typeof text !== 'string' || !text.trim() || /\b(?:delve|synergistic|thrilled)\b/i.test(text)) ||
+      !Object.values(match).some(items => items.length)) {
     console.error("generate_cloud_empty");
     record("error");
-    return secureJson(env, { error: "generation_failed", detail: "The model returned no letter. Nothing was charged — try again." }, 502);
+    return secureJson(env, { error: "generation_failed", detail: "The model returned an incomplete kit. Nothing was charged — try again." }, 502);
   }
   const createdAt = new Date().toISOString();
   const spent = await spendCredit(env, user.id, "cloud_generation", jobId, createdAt);
@@ -220,10 +226,10 @@ export async function handleGenerate(request, env, ctx) {
     score: scoreLetter(letter).score,
     word_count: (letter.match(/\S+/g) || []).length,
     cliches: scoreLetter(letter).cliches,
-    requirement_match: normalizeMatch(parsed?.requirement_match),
+    requirement_match: match,
     credits_remaining: creditsRemaining,
     kit: {
-      variants: normalizeVariants(parsed?.variants),
+      variants,
       cold_email: String(parsed?.cold_email ?? "").slice(0, 4000),
       follow_up_email: String(parsed?.follow_up_email ?? "").slice(0, 4000),
     },

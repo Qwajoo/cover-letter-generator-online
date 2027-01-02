@@ -165,7 +165,7 @@ export async function handlePayPlan(request, env) {
       ...Object.fromEntries(PACKS.map((pack) => [pack.id, {
         price_usd: pack.price,
         credits_added: pack.credits,
-        limits: { credits_added: pack.credits, usage_per_month: pack.credits, max_input_characters: pack.maxInputCharacters },
+        limits: { max_kit_variants: 3, credits_added: pack.credits, usage_per_month: pack.credits, max_input_characters: pack.maxInputCharacters },
       }])),
     },
     packs: PACKS.map((pack) => ({
@@ -218,7 +218,7 @@ export async function handlePayCheckout(request, env) {
   const url = new URL(request.url);
   const tierId = url.searchParams.get("plan") || url.searchParams.get("tier") || "";
   const pack = PACKS.find((candidate) => candidate.id === tierId);
-  if (!pack) {
+  if (!pack || ["period", "interval"].some(key => url.searchParams.getAll(key).some(value => value !== "once"))) {
     return humanPage(env, {
       title: "Plan not found — Cover Letter Generator Online",
       heading: "That plan is not in the catalogue",
@@ -251,6 +251,7 @@ export async function handlePayCheckout(request, env) {
       linkLabel: "Back to pricing",
     });
   }
+  const orderId = randomId("ord_", 8);
   const merchantRef = randomId("wfo_", 20);
   const createdAt = new Date().toISOString();
   try {
@@ -259,7 +260,7 @@ export async function handlePayCheckout(request, env) {
         "INSERT INTO orders (id, user_id, pack_id, amount_usd, provider_ref, status, credits_granted, created_at, currency, store_id, mode, metadata, updated_at) VALUES (?, ?, ?, ?, ?, 'pending', 0, ?, ?, ?, ?, ?, ?)"
       )
       .bind(
-        randomId("ord_", 8),
+        orderId,
         account.user.id,
         pack.id,
         pack.price,
@@ -291,6 +292,7 @@ export async function handlePayCheckout(request, env) {
       metadata: {
         shipsite_project_id: String(env.SHIPSITE_PROJECT_ID || ""),
         shipsite_tier_id: pack.id,
+        order_id: orderId,
         order_ref: merchantRef,
       },
       orderMerchantExternalId: merchantRef,
