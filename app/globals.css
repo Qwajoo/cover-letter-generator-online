@@ -195,5 +195,5 @@
 }
 
 /* Links on the dark closing band keep its light paper ink (was global accent-ink on dark ground). */
-.ss-closing a { color: #F6F8F3; }
+.ss-closing a, .ss-section.ss-band.ss-closing a, main .ss-closing a { color: #F6F8F3; }
 .ss-closing a:hover { color: #FFFFFF; }

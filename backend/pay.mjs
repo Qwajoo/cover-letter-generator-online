@@ -165,7 +165,7 @@ export async function handlePayPlan(request, env) {
       ...Object.fromEntries(PACKS.map((pack) => [pack.id, {
         price_usd: pack.price,
         credits_added: pack.credits,
-        limits: { credits_added: pack.credits, usage_per_month: pack.credits, max_input_characters: pack.maxInputCharacters },
+        limits: { credits_added: pack.credits, usage_per_month: pack.credits, max_input_characters: pack.maxInputCharacters, max_kit_variants: 3 },
       }])),
     },
     packs: PACKS.map((pack) => ({
@@ -216,7 +216,7 @@ export async function handlePayStatus(request, env) {
 export async function handlePayCheckout(request, env) {
   if (request.method !== "GET") return secureJson(env, { error: "method_not_allowed" }, 405);
   const url = new URL(request.url);
-  const tierId = url.searchParams.get("plan") || url.searchParams.get("tier") || "";
+  const tierId = url.searchParams.get("plan") || url.searchParams.get("tier") || url.searchParams.get("product") || PACKS[0].id;
   const pack = PACKS.find((candidate) => candidate.id === tierId);
   if (!pack) {
     return humanPage(env, {
@@ -228,10 +228,9 @@ export async function handlePayCheckout(request, env) {
     });
   }
   const client = waffoClient(env);
-  const allowed = await tester(request, env);
-  const resolved = client && allowed ? await resolvePackProducts(env, client).catch(() => ({})) : {};
+  const resolved = client ? await resolvePackProducts(env, client).catch(() => ({})) : {};
   const productId = resolved[pack.id] || null;
-  if (!allowed || !client || !productId || !env.WAFFO_STORE_ID || !env.SHIPSITE_PROJECT_ID) {
+  if (!client || !productId || !env.WAFFO_STORE_ID || !env.SHIPSITE_PROJECT_ID) {
     return humanPage(env, {
       title: "Checkout not connected — Cover Letter Generator Online",
       heading: "Checkout is not connected yet",
