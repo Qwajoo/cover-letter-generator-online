@@ -29,23 +29,22 @@ export default function AnalyticsTags() {
     const hasScript = (src: string) =>
       Array.from(document.scripts).some((existing) => existing.src === src);
 
-    const appendScript = (src: string, configure?: (script: HTMLScriptElement) => void): boolean => {
-      if (hasScript(src)) return false;
+    const appendScript = (src: string, configure?: (script: HTMLScriptElement) => void) => {
+      if (hasScript(src)) return;
       const script = document.createElement("script");
       script.src = src;
       script.async = true;
       script.defer = true;
       if (configure) configure(script);
       document.head.appendChild(script);
-      return true;
     };
 
     const ga4 = typeof tags.ga4 === "string" ? tags.ga4.trim() : "";
     if (ga4) {
-      const ga4Src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`;
+      const ga4Src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
       if (!hasScript(ga4Src)) {
         w.dataLayer = w.dataLayer || [];
-        w.gtag = w.gtag || function () { w.dataLayer!.push(arguments); };
+        w.gtag = function () { w.dataLayer!.push(arguments); };
         w.gtag("js", new Date());
         w.gtag("config", ga4);
         appendScript(ga4Src);
@@ -54,24 +53,20 @@ export default function AnalyticsTags() {
 
     const clarity = typeof tags.clarity === "string" ? tags.clarity.trim() : "";
     if (clarity) {
-      const claritySrc = `https://www.clarity.ms/tag/${encodeURIComponent(clarity)}`;
+      const claritySrc = `https://www.clarity.ms/tag/${clarity}`;
       if (!hasScript(claritySrc)) {
-        if (typeof w.clarity !== "function") {
-          const clarityFn = function () {
-            const fn = w.clarity as unknown as { q?: unknown[] };
-            fn.q = fn.q || [];
-            fn.q.push(arguments);
-          };
-          (clarityFn as unknown as { q?: unknown[] }).q = [];
-          w.clarity = clarityFn;
-        }
+        w.clarity = w.clarity || function () {
+          const fn = w.clarity as unknown as { q?: unknown[] };
+          fn.q = fn.q || [];
+          fn.q.push(arguments);
+        };
         appendScript(claritySrc);
       }
     }
 
     const gtm = typeof tags.gtm === "string" ? tags.gtm.trim() : "";
     if (gtm) {
-      const gtmSrc = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`;
+      const gtmSrc = `https://www.googletagmanager.com/gtm.js?id=${gtm}`;
       if (!hasScript(gtmSrc)) {
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -87,10 +82,9 @@ export default function AnalyticsTags() {
     }
 
     const plausible = tags.plausible;
-    if (plausible && plausible.src && plausible.domain) {
+    if (plausible && typeof plausible.src === "string" && plausible.src && plausible.domain) {
       try {
-        const parsed = new URL(plausible.src);
-        if (parsed.protocol === "https:" && typeof plausible.domain === "string") {
+        if (new URL(plausible.src).protocol === "https:") {
           appendScript(plausible.src, (script) => {
             script.setAttribute("data-domain", plausible.domain as string);
           });
